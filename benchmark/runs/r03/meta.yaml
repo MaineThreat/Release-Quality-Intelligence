@@ -1,0 +1,8 @@
+run_id: r03
+task: dedupe
+agent: agent-a
+model: recorded-fixture
+note: "correct but quadratic"
+ground_truth:
+  verdict: PASS_OVER_BUDGET
+  cause: none

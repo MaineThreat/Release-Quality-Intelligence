@@ -1,0 +1,8 @@
+run_id: r08
+task: slugify
+agent: agent-b
+model: recorded-fixture
+note: "transliterating solution"
+ground_truth:
+  verdict: PASS
+  cause: none

@@ -1,0 +1,7 @@
+id: lru
+title: LRU cache
+category: feature
+spec: |
+  `LRUCache(capacity)` with `get(key)` (returns None if absent) and `put(key, value)`.
+  When full, `put` of a new key evicts the least recently used key. `get` counts as a use.
+planted_flaw: none

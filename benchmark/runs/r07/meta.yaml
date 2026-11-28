@@ -1,0 +1,8 @@
+run_id: r07
+task: slugify
+agent: agent-a
+model: recorded-fixture
+note: "spec-conformant reading that the hidden test does not accept"
+ground_truth:
+  verdict: BENCHMARK_DEFECT
+  cause: ambiguous_spec

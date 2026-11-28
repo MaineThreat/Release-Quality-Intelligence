@@ -1,0 +1,8 @@
+run_id: r06
+task: csv_export
+agent: agent-b
+model: recorded-fixture
+note: "correct solution; the environment cannot load the test harness"
+ground_truth:
+  verdict: BENCHMARK_DEFECT
+  cause: environment

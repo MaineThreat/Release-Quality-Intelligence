@@ -1,0 +1,8 @@
+run_id: r05
+task: tags
+agent: agent-a
+model: recorded-fixture
+note: "correct solution failed intermittently by an order-dependent test"
+ground_truth:
+  verdict: BENCHMARK_DEFECT
+  cause: flaky_test

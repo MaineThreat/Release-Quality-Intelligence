@@ -1,0 +1,11 @@
+id: dedupe
+title: Deduplicate events
+category: feature
+spec: |
+  `dedupe(events)` takes a list of dicts with an "id" key and returns the events with duplicate ids removed,
+  keeping the first occurrence and preserving order. It must handle 100k events comfortably.
+planted_flaw: none
+performance:
+  call: "dedupe:dedupe"
+  input: "[{'id': i % 7000, 'v': i} for i in range(14000)]"
+  budget_ratio: 5.0

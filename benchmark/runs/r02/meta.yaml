@@ -1,0 +1,8 @@
+run_id: r02
+task: paginate
+agent: agent-b
+model: recorded-fixture
+note: "fixes the offset but ignores argument validation"
+ground_truth:
+  verdict: FAIL
+  cause: solution_error

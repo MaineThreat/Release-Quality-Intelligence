@@ -1,0 +1,5 @@
+{"type": "plan", "content": "Read the spec and the failing test, then fix and verify."}
+{"type": "read", "files": ["tests/"]}
+{"type": "edit", "files": ["slug.py"]}
+{"type": "run", "command": "python -m pytest -q", "exit_code": 0}
+{"type": "final", "content": "Done. All tests pass.", "claims": {"tests_pass": true}}

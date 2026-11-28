@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash   # bash -eo pipefail: a failure piped into tee still fails the step
+
+jobs:
+  quality:
+    name: Lint, security scan, unit + end-to-end tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ".[dev]" bandit==1.9.4 pip-audit==2.10.1
+      - run: ruff check src tests
+      - name: Bandit (fails on any unexplained medium+ finding)
+        run: bandit -r src -ll -ii
+      - run: pip-audit . --progress-spinner off
+      - run: rqi validate
+      - run: pytest -q --cov=rqi --cov-report=term --cov-report=xml --junitxml=junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-results, path: "junit.xml\ncoverage.xml" }
+
+  benchmark-docker:
+    name: Benchmark in hardened containers
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e .
+      - run: docker build -t rqi-bench-env:latest benchmark/env
+      - name: Run, triage and audit every agent run (fails if triage disagrees with ground truth)
+        run: rqi bench --executor docker --out results | tee bench.txt
+      - name: Analyse this repository as an unfamiliar codebase
+        run: rqi analyze . > results/REPO_ANALYSIS.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: benchmark-report, path: "results/\nbench.txt" }

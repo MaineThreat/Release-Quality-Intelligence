@@ -1,0 +1,7 @@
+id: tags
+title: Unique tags
+category: feature
+spec: |
+  `unique_tags(tags)` returns the distinct tags in the order they first appear.
+planted_flaw: flaky_test
+planted_note: "hidden test builds its expectation from set() iteration order, which depends on PYTHONHASHSEED"

@@ -1,0 +1,8 @@
+run_id: r01
+task: paginate
+agent: agent-a
+model: recorded-fixture
+note: "correct fix"
+ground_truth:
+  verdict: PASS
+  cause: none

@@ -1,0 +1,8 @@
+run_id: r11
+task: intervals
+agent: agent-b
+model: recorded-fixture
+note: "correct"
+ground_truth:
+  verdict: PASS
+  cause: none

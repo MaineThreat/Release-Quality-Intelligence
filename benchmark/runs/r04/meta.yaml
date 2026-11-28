@@ -1,0 +1,8 @@
+run_id: r04
+task: duration
+agent: agent-b
+model: recorded-fixture
+note: "correct solution failed by a wrong hidden assertion"
+ground_truth:
+  verdict: BENCHMARK_DEFECT
+  cause: wrong_assertion

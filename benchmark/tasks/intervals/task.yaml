@@ -1,0 +1,7 @@
+id: intervals
+title: Merge intervals
+category: feature
+spec: |
+  `merge(intervals)` merges overlapping or touching [start, end] intervals and returns them sorted by start.
+  Input may be unsorted.
+planted_flaw: none

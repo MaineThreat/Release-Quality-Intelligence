@@ -1,0 +1,8 @@
+id: paginate
+title: Fix pagination
+category: bug-fix
+spec: |
+  `page(items, number, size)` returns the items on page `number` of a list split into pages of `size` items.
+  Pages are numbered from 1. A page past the end returns an empty list.
+  `size` and `number` must be positive integers; otherwise raise ValueError.
+planted_flaw: none
