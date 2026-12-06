@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HelpDesk</title>
+<style>
+:root { --page:#f6f7f9; --surface:#fff; --ink:#1a1a1a; --ink-2:#555; --line:#ddd; --accent:#1f5fbf; --bad:#b3261e; --good:#1b6e20; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 22px; margin: 0 0 4px; } h2 { font-size: 17px; margin: 24px 0 8px; }
+p.sub { color: var(--ink-2); margin: 0 0 16px; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px; }
+label { display:block; font-weight:600; margin:8px 0 4px; }
+input, textarea, select, button { font:inherit; padding:8px 10px; border:1px solid #888; border-radius:6px; width:100%; }
+textarea { min-height: 90px; }
+button { width:auto; background:var(--accent); color:#fff; border-color:var(--accent); cursor:pointer; margin-top:10px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+table { width:100%; border-collapse: collapse; } th, td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align: top; }
+.badge { display:inline-block; padding:1px 8px; border-radius:999px; font-size:13px; border:1px solid currentColor; }
+.human { color: var(--bad); } .ai { color: var(--good); }
+.row { display:flex; gap:12px; flex-wrap: wrap; } .row > * { flex: 1 1 200px; }
+#msg { min-height: 1.5em; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<main>
+  <h1>HelpDesk</h1>
+  <p class="sub">Submit a support request. AI suggests a category and priority; security issues and uncertain suggestions always go to a person.</p>
+
+  <section class="card" aria-labelledby="new-h">
+    <h2 id="new-h">New ticket</h2>
+    <form id="new">
+      <label for="title">Title</label><input id="title" name="title" required maxlength="200">
+      <label for="body">Describe the problem</label><textarea id="body" name="body" required maxlength="5000"></textarea>
+      <label for="email">Your e-mail</label><input id="email" name="email" type="email" required autocomplete="email">
+      <button type="submit">Submit ticket</button>
+    </form>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="queue-h">
+    <h2 id="queue-h">Agent queue</h2>
+    <div class="row">
+      <div><label for="token">Agent token</label><input id="token" type="password" autocomplete="off"></div>
+      <div><label for="filter">Status</label>
+        <select id="filter"><option value="">All</option><option>new</option><option>triaged</option><option>in_progress</option><option>resolved</option><option>closed</option></select></div>
+    </div>
+    <button id="load" type="button">Load queue</button>
+    <table aria-label="Tickets"><thead><tr><th scope="col">#</th><th scope="col">Title</th><th scope="col">Category</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Triage</th></tr></thead>
+      <tbody id="rows"></tbody></table>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

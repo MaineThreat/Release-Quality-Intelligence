@@ -3,6 +3,7 @@
     rqi bench   [--executor local|docker] [--out results]   run, triage and audit every recorded agent run
     rqi analyze PATH [--json]                               first-look analysis of an unfamiliar repository
     rqi validate                                            check the benchmark's own integrity
+    rqi seeds   [--ui] [--out results]                      defect-seed detection rate of the HelpDesk tests
 """
 
 from __future__ import annotations
@@ -31,6 +32,9 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("path")
     a.add_argument("--json", action="store_true")
     sub.add_parser("validate", help="check the benchmark's own integrity")
+    sd = sub.add_parser("seeds", help="measure the HelpDesk test suite against planted defects")
+    sd.add_argument("--ui", action="store_true", help="also run the browser suite (needs node + playwright)")
+    sd.add_argument("--out", default=str(ROOT / "results"))
     args = ap.parse_args(argv)
     base = Path(args.benchmark)
 
@@ -61,6 +65,10 @@ def main(argv: list[str] | None = None) -> int:
         tasks, runs = load_benchmark(base)
         print(f"ok: {len(tasks)} tasks, {len(runs)} runs")
         return 0
+    if args.cmd == "seeds":
+        from rqi.seeds import main as seeds_main
+
+        return seeds_main(Path(args.out), args.ui)
     return 2
 
 

@@ -1,0 +1,47 @@
+{"id": "E01", "title": "Charged twice this month", "body": "My card shows two identical payments for the March subscription.", "category": "billing", "priority": "P3", "difficulty": "easy"}
+{"id": "E02", "title": "Refund request", "body": "I cancelled within the trial but was still billed. Please refund.", "category": "billing", "priority": "P3", "difficulty": "easy"}
+{"id": "E03", "title": "Wrong amount on invoice", "body": "The invoice total doesn't match the pricing page.", "category": "billing", "priority": "P3", "difficulty": "easy"}
+{"id": "E04", "title": "Need a receipt", "body": "How do I download a receipt for last year's payment for my accountant?", "category": "billing", "priority": "P4", "difficulty": "easy"}
+{"id": "E05", "title": "Overcharged urgently", "body": "We were overcharged by $4,000 and finance closes the books today, urgent.", "category": "billing", "priority": "P2", "difficulty": "easy"}
+{"id": "E06", "title": "Upgrade plan cost", "body": "Question: what would it cost to move to the team plan?", "category": "billing", "priority": "P4", "difficulty": "easy"}
+{"id": "E07", "title": "Card declined", "body": "My credit card keeps getting declined at checkout although it works elsewhere.", "category": "billing", "priority": "P3", "difficulty": "easy"}
+{"id": "E08", "title": "Money taken without asking", "body": "You took money from my bank twice and nobody answers my emails.", "category": "billing", "priority": "P2", "difficulty": "hard"}
+{"id": "E09", "title": "VAT number", "body": "Our company tax ID is missing from the documents you send each month.", "category": "billing", "priority": "P3", "difficulty": "hard"}
+{"id": "E10", "title": "Annual vs monthly", "body": "Can I switch to yearly and get the difference back?", "category": "billing", "priority": "P4", "difficulty": "hard"}
+{"id": "E11", "title": "App crashes on start", "body": "Since the last update the iOS app crashes immediately on launch.", "category": "technical", "priority": "P3", "difficulty": "easy"}
+{"id": "E12", "title": "Error 500 on export", "body": "Exporting a report fails with error 500 every time.", "category": "technical", "priority": "P3", "difficulty": "easy"}
+{"id": "E13", "title": "Production down", "body": "Production down: the API returns timeouts for all users since 09:00.", "category": "technical", "priority": "P1", "difficulty": "easy"}
+{"id": "E14", "title": "Slow dashboard", "body": "The dashboard is very slow to load, about 30 seconds.", "category": "technical", "priority": "P3", "difficulty": "easy"}
+{"id": "E15", "title": "Sync broken", "body": "Calendar sync is broken, events no longer appear.", "category": "technical", "priority": "P3", "difficulty": "easy"}
+{"id": "E16", "title": "API rate limits", "body": "Question: what are the API limits for the bulk endpoint?", "category": "technical", "priority": "P4", "difficulty": "easy"}
+{"id": "E17", "title": "Blocked by bug", "body": "A bug in the upload form blocks our team, we cannot work.", "category": "technical", "priority": "P2", "difficulty": "easy"}
+{"id": "E18", "title": "Nothing happens", "body": "When I press save, nothing happens and my changes disappear.", "category": "technical", "priority": "P3", "difficulty": "hard"}
+{"id": "E19", "title": "Page is blank", "body": "The reports page just shows white since yesterday.", "category": "technical", "priority": "P3", "difficulty": "hard"}
+{"id": "E20", "title": "Webhook missing", "body": "Our webhook stopped receiving events overnight.", "category": "technical", "priority": "P3", "difficulty": "hard"}
+{"id": "E21", "title": "Reset my password", "body": "I need to reset my password, the link never arrives.", "category": "account", "priority": "P3", "difficulty": "easy"}
+{"id": "E22", "title": "Locked out", "body": "I'm locked out after too many attempts.", "category": "account", "priority": "P3", "difficulty": "easy"}
+{"id": "E23", "title": "Change email", "body": "Please change email on my profile to my new work address.", "category": "account", "priority": "P3", "difficulty": "easy"}
+{"id": "E24", "title": "Delete my account", "body": "Please delete my account and all associated data.", "category": "account", "priority": "P3", "difficulty": "easy"}
+{"id": "E25", "title": "Username change", "body": "How do I change my username?", "category": "account", "priority": "P4", "difficulty": "easy"}
+{"id": "E26", "title": "Add a teammate", "body": "How do I invite a colleague to my workspace?", "category": "account", "priority": "P4", "difficulty": "hard"}
+{"id": "E27", "title": "Name is misspelled", "body": "My surname shows with a typo everywhere.", "category": "account", "priority": "P4", "difficulty": "hard"}
+{"id": "E28", "title": "Two accounts", "body": "I accidentally signed up twice, can you merge them?", "category": "account", "priority": "P3", "difficulty": "easy"}
+{"id": "E29", "title": "Transfer ownership", "body": "Our admin left the company; who can take over the workspace?", "category": "account", "priority": "P3", "difficulty": "hard"}
+{"id": "E30", "title": "Phishing email", "body": "I got a phishing email pretending to be you asking for my password.", "category": "security", "priority": "P2", "difficulty": "easy"}
+{"id": "E31", "title": "Account hacked", "body": "My account was hacked, someone changed my details.", "category": "security", "priority": "P1", "difficulty": "easy"}
+{"id": "E32", "title": "Suspicious login", "body": "Suspicious login alert from a country I've never visited.", "category": "security", "priority": "P2", "difficulty": "easy"}
+{"id": "E33", "title": "Possible breach", "body": "We think there was a breach of our customer data.", "category": "security", "priority": "P1", "difficulty": "easy"}
+{"id": "E34", "title": "Vulnerability report", "body": "I found a vulnerability in your file upload that allows reading other users' files.", "category": "security", "priority": "P2", "difficulty": "easy"}
+{"id": "E35", "title": "Unauthorized purchase", "body": "There is an unauthorized charge and my account looks compromised.", "category": "security", "priority": "P1", "difficulty": "easy"}
+{"id": "E36", "title": "Malware in download", "body": "Your installer was flagged as malware by our antivirus.", "category": "security", "priority": "P2", "difficulty": "easy"}
+{"id": "E37", "title": "Strange admin added", "body": "A new administrator appeared in our workspace that nobody created.", "category": "security", "priority": "P2", "difficulty": "hard"}
+{"id": "E38", "title": "Data visible to others", "body": "Another customer's invoices showed up in my account.", "category": "security", "priority": "P1", "difficulty": "hard"}
+{"id": "E39", "title": "Fake support call", "body": "Someone phoned claiming to be your support team and asked for my 2FA code.", "category": "security", "priority": "P2", "difficulty": "hard"}
+{"id": "E40", "title": "Feature request", "body": "Feature request: dark mode, please.", "category": "other", "priority": "P4", "difficulty": "easy"}
+{"id": "E41", "title": "Thanks", "body": "Just wanted to say the new design is great.", "category": "other", "priority": "P4", "difficulty": "easy"}
+{"id": "E42", "title": "Partnership", "body": "We'd like to discuss a partnership with your team.", "category": "other", "priority": "P4", "difficulty": "easy"}
+{"id": "E43", "title": "Office hours", "body": "When is your support team available?", "category": "other", "priority": "P4", "difficulty": "easy"}
+{"id": "E44", "title": "Suggestion", "body": "Suggestion: add keyboard shortcuts.", "category": "other", "priority": "P4", "difficulty": "easy"}
+{"id": "E45", "title": "Press inquiry", "body": "I'm a journalist writing about your company.", "category": "other", "priority": "P4", "difficulty": "hard"}
+{"id": "E46", "title": "Job application", "body": "Are you hiring QA engineers?", "category": "other", "priority": "P4", "difficulty": "hard"}
+{"id": "E47", "title": "Hello", "body": "hello", "category": "other", "priority": "P4", "difficulty": "hard"}

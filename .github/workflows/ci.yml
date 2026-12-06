@@ -21,12 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -e ".[dev]" bandit==1.9.4 pip-audit==2.10.1
-      - run: ruff check src tests
+      - run: ruff check src tests tests_helpdesk
       - name: Bandit (fails on any unexplained medium+ finding)
         run: bandit -r src -ll -ii
       - run: pip-audit . --progress-spinner off
       - run: rqi validate
-      - run: pytest -q --cov=rqi --cov-report=term --cov-report=xml --junitxml=junit.xml
+      - run: pytest -q --cov=rqi --cov=helpdesk --cov-report=term --cov-report=xml --junitxml=junit.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: test-results, path: "junit.xml\ncoverage.xml" }
@@ -48,3 +48,27 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: benchmark-report, path: "results/\nbench.txt" }
+
+  helpdesk:
+    name: HelpDesk - AI eval gates, browser + accessibility tests, defect-seed detection
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -e ".[dev]"
+      - name: Install browser test tools (pinned)
+        working-directory: tests_helpdesk/ui
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: AI triage evaluation (fails on any gate)
+        run: helpdesk eval --out results
+      - name: Browser workflow, stored-XSS and axe accessibility tests
+        run: node tests_helpdesk/ui/console.test.cjs
+      - name: Defect seeding - every planted defect must be caught
+        run: rqi seeds --ui --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: helpdesk-report, path: results/ }

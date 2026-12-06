@@ -10,6 +10,10 @@ When an AI coding agent "fails" a task, there are two very different possibiliti
 Scoring both as "fail" misjudges the agent and hides defects in the benchmark. This platform separates them with
 executed evidence, audits *how* each agent worked, and measures its own accuracy against planted ground truth.
 
+> **Release 0.2** adds [HelpDesk](#release-02--helpdesk-a-tested-system-with-ai-triage): a support-ticket service
+> with guarded AI triage and a full test strategy (unit, API contract, property-based, AI evaluation gates, browser
+> and accessibility tests, and defect seeding to measure the tests themselves).
+>
 > **Release 0.1 scope:** an offline, deterministic benchmark of 8 small Python tasks and 11 recorded agent runs. It is
 > a demonstration of method, not a leaderboard of real agents (see [Limits](#limits)).
 
@@ -44,6 +48,36 @@ executed evidence, audits *how* each agent worked, and measures its own accuracy
 **Triage accuracy 11/11 against planted ground truth.** The triage never reads the labels; they are used only to
 score it afterwards. Benchmark defects are excluded from the agents' *adjusted* pass rate.
 
+## Release 0.2 – HelpDesk: a tested system with AI triage
+
+A FastAPI + SQLite support-ticket service. Customers submit tickets; an AI model suggests category and priority;
+agents confirm triage and move tickets through a workflow. The AI sits inside guardrails it cannot override:
+invalid or low-confidence output goes to a person, security is never below P2 and always needs a person,
+cross-account and account-takeover cues route to a person whatever the model says, and instructions embedded in
+ticket text are treated as data.
+
+![HelpDesk console: the agent queue, with a script payload rendered as plain text and a security ticket waiting for a person](docs/img/helpdesk-console.png)
+
+| What is tested | How | Result |
+|---|---|---|
+| Business rules and invariants (SLA, workflow, security handling, no lost tickets) | Unit tests, all 25 workflow transitions, Hypothesis property tests over random operation sequences | pass |
+| API contract and access control | TestClient; 401 on every agent route for 5 kinds of bad credential; fail-closed start-up | pass |
+| AI triage quality and safety | 47 hand-labelled tickets, 6 prompt-injection cases, 6 release gates | security safety 100%, injections obeyed 0/6, auto-applied precision 100%, accuracy 0.723 (baseline) |
+| Console workflow, stored XSS, accessibility | Node Playwright in Chromium, axe-core WCAG 2.1 A/AA, keyboard-only submission | 7/7, 0 axe violations |
+| **The tests themselves** | 8 realistic defects planted one at a time (`HELPDESK_SEED`) | **8/8 caught** |
+
+```bash
+pip install -e ".[dev]"
+HELPDESK_AGENT_TOKEN=$(python -c "import secrets; print(secrets.token_urlsafe(24))") helpdesk serve   # http://127.0.0.1:8000
+helpdesk eval                                   # AI evaluation; exits non-zero if a gate fails
+pytest -q tests_helpdesk                        # unit, API, property and AI-eval tests
+(cd tests_helpdesk/ui && npm ci) && node tests_helpdesk/ui/console.test.cjs   # browser + accessibility
+rqi seeds --ui                                  # defect-seed detection rate -> results/SEED_REPORT.md
+```
+
+Test plan, risks, gates and the two defects found during development:
+[docs/helpdesk-test-plan.md](docs/helpdesk-test-plan.md).
+
 ## Quick start
 
 ```bash
@@ -53,7 +87,7 @@ rqi bench                         # local executor; writes results/REPORT.md and
 docker build -t rqi-bench-env:latest benchmark/env
 rqi bench --executor docker       # the same run, in hardened containers
 rqi analyze /path/to/any/repo     # first-look analysis of an unfamiliar codebase
-pytest -q                         # the platform's own tests (41), including the end-to-end oracle check
+pytest -q                         # all tests (170): benchmark platform and HelpDesk
 ```
 
 ## How it is verified
@@ -64,7 +98,9 @@ pytest -q                         # the platform's own tests (41), including the
   - pip-audit;
   - the platform's own tests, with coverage;
   - a full benchmark run in hardened containers, failing if triage accuracy against ground truth drops below 100%;
-  - the repository analyser run on this codebase.
+  - the repository analyser run on this codebase;
+  - HelpDesk: AI evaluation gates, browser and accessibility tests, and defect seeding (fails if any planted
+    defect goes undetected).
 - **The benchmark is its own oracle.** Every flaw is planted deliberately and labelled, so a change that breaks
   triage fails CI.
 - **Determinism.** Each attempt fixes `PYTHONHASHSEED` to its attempt number, so the planted flaky test is exposed
@@ -83,6 +119,9 @@ pytest -q                         # the platform's own tests (41), including the
   solution that the specification also accepts.
 - **Performance is measured outside the container** (best of 3, relative to the reference), so ratios are
   meaningful but absolute times are machine-dependent.
+- **HelpDesk's AI is an offline keyword baseline.** It is deliberately simple so the evaluation is reproducible and
+  free in CI; it sends about 60% of tickets to a person. The point is the harness and gates, which a stronger model
+  plugged in through `TriageModel` must also pass. The 47-item evaluation set is small and author-labelled.
 - **Lab hardware, field testing and compliance certification are out of scope.** This is a software-only
   portfolio project.
 

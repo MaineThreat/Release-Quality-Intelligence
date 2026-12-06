@@ -6,3 +6,5 @@ __pycache__/
 results/
 .coverage
 coverage.xml
+node_modules/
+.hypothesis/

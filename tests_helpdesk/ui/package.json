@@ -1,0 +1,7 @@
+{
+  "name": "helpdesk-ui-tests",
+  "private": true,
+  "description": "Browser tests for the HelpDesk console: workflow, stored-XSS check, keyboard use and axe accessibility scan",
+  "scripts": { "test": "node console.test.cjs" },
+  "devDependencies": { "playwright": "1.63.0", "axe-core": "4.10.2" }
+}
