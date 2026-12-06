@@ -87,3 +87,7 @@ pytest -q                         # the platform's own tests (41), including the
   portfolio project.
 
 See [docs/methodology.md](docs/methodology.md) for the decision procedure and the audit rules.
+
+## Licence
+
+[MIT](LICENSE).

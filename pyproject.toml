@@ -5,6 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rqi"
 version = "0.1.0"
+license = { text = "MIT" }
 description = "Release Quality Intelligence: audit and evaluate AI coding-agent work, triage test failures, analyse repositories"
 requires-python = ">=3.11"
 dependencies = ["pytest>=8", "pyyaml>=6"]
