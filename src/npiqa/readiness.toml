@@ -1,0 +1,25 @@
+# Pre-registered launch-readiness criteria for PVT exit (production release). Written before any build data is
+# analysed; every readiness report records this file's SHA-256, so a criterion relaxed after seeing results is visible.
+
+[coverage]                  # structural test coverage of the chosen test strategy
+min_overall = 0.95
+min_class = 0.90            # no defect class (presence, correct, orientation, joint, live) below this
+annual_volume = 5000        # used to cost and choose the strategy
+
+[build]
+min_fpy = 0.95              # first-pass yield across all test stations
+max_ntf_rate = 0.01         # retests that pass ("no trouble found") per unit tested: test-system health
+min_cpk = 1.33              # every critical measurement
+min_units = 300             # a PVT build smaller than this cannot demonstrate the yield
+
+[dft]
+max_open_high = 0           # high-severity schematic/DFT findings still open
+
+[actions]
+require_verified = true     # every assigned root cause has a corrective action verified effective on a later build
+
+[analysis]
+alpha = 0.05                # family-wise, Bonferroni-corrected across every factor level tested
+min_rate_ratio = 2.0        # a factor level must at least double the failure rate to be named a cause
+ntf_threshold = 0.6         # a failure code that passes on retest this often points at the test system
+max_fail_rate_after = 0.003 # corrective action verified only if the code's failure rate falls to this or below

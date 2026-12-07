@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Launch readiness</title><style>
+body{font:13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;margin:24px;color:#14213d;max-width:1000px}
+h1{font-size:20px;margin:0} h2{font-size:14px;margin:16px 0 6px;color:#1f4e8c}
+.banner{padding:10px 14px;border-radius:6px;color:#fff;font-weight:700;font-size:16px;margin:10px 0;background:$banner_colour}
+table{border-collapse:collapse;width:100%} td,th{border:1px solid #d5dce6;padding:4px 6px;text-align:left}
+th{background:#eef2f8} .p{color:#1d7a46;font-weight:700} .f{color:#a12a22;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px} .small{color:#555;font-size:11px}
+</style></head><body>
+<h1>Launch readiness · $board · $phase exit</h1>
+<div class="banner">$banner</div>
+<div class="grid"><div><h2>Decision gates (pre-registered)</h2>
+<table><tr><th>Gate</th><th>Rule</th><th>Measured</th><th></th></tr>$gate_rows</table></div>
+<div><h2>Build trend</h2>
+<table><tr><th>Build</th><th>Units</th><th>First-pass yield</th><th>NTF / unit</th></tr>$trend</table>
+<h2>Test strategy</h2><p>$strategy</p><h2>Schematic / DFT review</h2><ul>$dft</ul></div></div>
+<h2>Issues found at $issues_from: root cause, owner and corrective action</h2>
+<table><tr><th>Failure code</th><th>Failures</th><th>Root cause</th><th>Owner</th><th>Corrective action</th></tr>$issues</table>
+<p class="small">Synthetic board and build data. Criteria SHA-256 $sha…</p></body></html>

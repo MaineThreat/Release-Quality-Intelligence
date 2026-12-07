@@ -10,6 +10,10 @@ When an AI coding agent "fails" a task, there are two very different possibiliti
 Scoring both as "fail" misjudges the agent and hides defects in the benchmark. This platform separates them with
 executed evidence, audits *how* each agent worked, and measures its own accuracy against planted ground truth.
 
+> **Release 0.4** adds [NPI launch readiness](#release-04--npi-launch-readiness-for-an-electronics-product):
+> schematic and design-for-test review, structural test strategy and plan evaluation, root-cause analysis of build test
+> data with verified corrective actions, and a pre-registered production-release gate with an executive report.
+>
 > **Release 0.3** adds [VoiceQA](#release-03--voiceqa-evaluating-a-voice-agent): an evaluation harness for voice
 > AI agents (labelled utterance sets, repeated runs, pre-registered gates, before/after model-update comparison,
 > and scoring on the tools the agent calls, not just what it says).
@@ -128,6 +132,34 @@ voiceqa compare                    # asr-v1 vs asr-v2; exit 3 when a regression 
 voiceqa power                      # false-alarm and detection rate by runs per utterance
 ```
 
+## Release 0.4 – NPI launch readiness for an electronics product
+
+The platform's question, *is it ready to release, and what is the evidence?*, applied to a circuit board moving
+through EVT → DVT → PVT. SENSE-1 is an original, synthetic sensor-controller board (38 parts, 40 nets) with realistic
+design-for-test problems, and the build data carries planted causes.
+
+| Capability | What it does | Result |
+|---|---|---|
+| **Schematic / DFT review** | 7 netlist rules: test points on rails, test access per net, JTAG chain continuity, BSDL models, TRST pull-down, polarity marks, debug header | Rev A: 5 findings (1 high); rev B with the fixes: 0 |
+| **Structural test strategy** | Coverage of presence, correct part, orientation, every solder joint and function for AOI, X-ray, ICT, flying probe, boundary scan and functional test, from physical access in the netlist; cheapest strategy that meets the targets | Rev A: **no strategy can** (correct-part coverage capped at 84.2%); rev B: AOI + ICT + boundary scan + functional, 95.6% |
+| **Test plan evaluation** | Marginal coverage and unique detections per method, cost, and the ICT vs flying-probe crossover volume | Flying probe is cheaper below about 1,900 units/year |
+| **Build data root cause** | Yield, Pareto, Cpk; retest analysis; Fisher tests with Bonferroni correction across lot, fixture, line, program and day | **13 of 13** failure codes classified as planted (worn fixture, bad lot, program error, design marginality, test design, random) |
+| **Corrective action** | Owner per cause; effectiveness verified on the next build | 5 of 5 verified; V1V8 Cpk 0.71 → 3.02 |
+| **Readiness and executive report** | Pre-registered gates (SHA-256 recorded); one-page HTML report for cross-functional review | PVT on rev A: **NOT READY**, 6 of 8 gates fail. PVT-2 on rev B: **READY**, first-pass yield 86.5% → 99.5% |
+
+Two failure codes are traced back to the schematic findings that predicted them. Intermittent boundary-scan failures
+came from the floating TRST line (DFT-05). The reversed D2 was the part that optical inspection could not check
+(DFT-06).
+
+```bash
+npiqa review --rev A              # DFT findings
+npiqa coverage --rev B            # strategy, coverage, value of each method
+npiqa analyze --phase PVT         # root cause per failure code
+npiqa readiness --phase PVT       # gates + report; exit 4 = not ready
+```
+
+See [docs/npi-test-plan.md](docs/npi-test-plan.md).
+
 ## Quick start
 
 ```bash
@@ -137,7 +169,7 @@ rqi bench                         # local executor; writes results/REPORT.md and
 docker build -t rqi-bench-env:latest benchmark/env
 rqi bench --executor docker       # the same run, in hardened containers
 rqi analyze /path/to/any/repo     # first-look analysis of an unfamiliar codebase
-pytest -q                         # all tests (190): benchmark platform, HelpDesk and VoiceQA
+pytest -q                         # all tests (216): benchmark platform, HelpDesk, VoiceQA and NPI readiness
 ```
 
 ## How it is verified
@@ -153,6 +185,8 @@ pytest -q                         # all tests (190): benchmark platform, HelpDes
     defect goes undetected).
   - VoiceQA: the baseline must pass every pre-registered gate, and the planted model-update regression must be
     blocked.
+  - NPI readiness: every PVT failure code must be traced to its planted cause, PVT on rev A must be held, and PVT-2
+    on rev B must be released.
 - **The benchmark is its own oracle.** Every flaw is planted deliberately and labelled, so a change that breaks
   triage fails CI.
 - **Determinism.** Each attempt fixes `PYTHONHASHSEED` to its attempt number, so the planted flaky test is exposed
@@ -177,6 +211,9 @@ pytest -q                         # all tests (190): benchmark platform, HelpDes
 - **VoiceQA's speech layer is simulated.** No audio is processed; ASR errors are injected at controlled rates so the
   method runs offline and deterministically. The agent is a rule-based baseline, and the 66-utterance set is small
   and author-labelled.
+- **NPI readiness uses a synthetic board and synthetic build data.** Detection rules are simplified models of each
+  test method, costs are illustrative, and failure signatures are planted to be distinguishable. No hardware is
+  tested.
 - **Lab hardware, field testing and compliance certification are out of scope.** This is a software-only
   portfolio project.
 

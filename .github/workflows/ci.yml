@@ -21,12 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -e ".[dev]" bandit==1.9.4 pip-audit==2.10.1
-      - run: ruff check src tests tests_helpdesk tests_voice
+      - run: ruff check src tests tests_helpdesk tests_voice tests_npi
       - name: Bandit (fails on any unexplained medium+ finding)
         run: bandit -r src -ll -ii
       - run: pip-audit . --progress-spinner off
       - run: rqi validate
-      - run: pytest -q --cov=rqi --cov=helpdesk --cov=voiceqa --cov-report=term --cov-report=xml --junitxml=junit.xml
+      - run: pytest -q --cov=rqi --cov=helpdesk --cov=voiceqa --cov=npiqa --cov-report=term --cov-report=xml --junitxml=junit.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: test-results, path: "junit.xml\ncoverage.xml" }
@@ -93,3 +93,29 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: voice-agent-report, path: results/ }
+
+  npi-readiness:
+    name: NPI launch readiness - DFT review, test strategy, build-data root cause, readiness gate
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e .
+      - name: Schematic / DFT review and structural coverage (rev A and rev B)
+        run: |
+          npiqa review --rev A
+          npiqa coverage --rev A
+          npiqa coverage --rev B
+      - name: Root-cause triage of PVT build data
+        run: npiqa analyze --phase PVT | tee results-analyze.txt; ! grep -q MISMATCH results-analyze.txt
+      - name: PVT on rev A must be held (exit 4 = not ready; anything else fails)
+        run: |
+          set +e; npiqa readiness --phase PVT --out results; code=$?; set -e
+          test "$code" -eq 4
+      - name: PVT-2 on rev B with verified corrective actions must be released
+        run: npiqa readiness --phase PVT-2 --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: npi-readiness-report, path: results/ }

@@ -1,0 +1,841 @@
+{
+ "name": "SENSE-1 sensor controller",
+ "revision": "A",
+ "synthetic": true,
+ "note": "Original synthetic board for demonstrating DFT review, structural test planning and launch readiness. Not a real product.",
+ "components": [
+  {
+   "ref": "U1",
+   "kind": "ic",
+   "package": "BGA-100",
+   "pins": [
+    "V3V3",
+    "V1V8",
+    "GND",
+    "JTAG_TDI",
+    "JTAG_U1_U2",
+    "JTAG_TCK",
+    "JTAG_TMS",
+    "JTAG_TRST_N",
+    "I2C_SCL",
+    "I2C_SDA",
+    "SPI_CLK",
+    "SPI_MOSI",
+    "SPI_MISO",
+    "SPI_CS_N",
+    "RMII_TXD0",
+    "RMII_TXD1",
+    "RMII_RXD0",
+    "RMII_RXD1",
+    "RMII_CRS_DV",
+    "RMII_REFCLK",
+    "ETH_MDIO",
+    "ETH_MDC",
+    "USB_DP",
+    "USB_DN",
+    "XTAL_IN",
+    "XTAL_OUT",
+    "LED_N",
+    "RESET_N",
+    "SENSOR_INT"
+   ],
+   "polarized": true,
+   "polarity_mark": true,
+   "hidden_joints": true,
+   "bscan": true,
+   "bsdl": true,
+   "jtag": {
+    "tdi": "JTAG_TDI",
+    "tdo": "JTAG_U1_U2"
+   }
+  },
+  {
+   "ref": "U2",
+   "kind": "ic",
+   "package": "QFN-48",
+   "pins": [
+    "V3V3",
+    "GND",
+    "RMII_TXD0",
+    "RMII_TXD1",
+    "RMII_RXD0",
+    "RMII_RXD1",
+    "RMII_CRS_DV",
+    "RMII_REFCLK",
+    "ETH_MDIO",
+    "ETH_MDC",
+    "ETH_TX_P",
+    "ETH_TX_N",
+    "ETH_RX_P",
+    "ETH_RX_N",
+    "JTAG_U1_U2",
+    "JTAG_TDO",
+    "JTAG_TCK",
+    "JTAG_TMS",
+    "JTAG_TRST_N",
+    "RESET_N"
+   ],
+   "polarized": true,
+   "polarity_mark": true,
+   "hidden_joints": true,
+   "bscan": true,
+   "bsdl": false,
+   "jtag": {
+    "tdi": "JTAG_U1_U2",
+    "tdo": "JTAG_TDO"
+   }
+  },
+  {
+   "ref": "U3",
+   "kind": "ic",
+   "package": "QFN-16",
+   "pins": [
+    "VIN_12V",
+    "SW_NODE",
+    "FB_3V3",
+    "GND"
+   ],
+   "polarized": true,
+   "polarity_mark": true,
+   "hidden_joints": true,
+   "bscan": false,
+   "bsdl": false
+  },
+  {
+   "ref": "U4",
+   "kind": "ic",
+   "package": "SOT-23-5",
+   "pins": [
+    "V3V3",
+    "V1V8",
+    "FB_1V8",
+    "GND"
+   ],
+   "polarized": true,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false
+  },
+  {
+   "ref": "U5",
+   "kind": "ic",
+   "package": "SOIC-8",
+   "pins": [
+    "V3V3",
+    "GND",
+    "SPI_CLK",
+    "SPI_MOSI",
+    "SPI_MISO",
+    "SPI_CS_N"
+   ],
+   "polarized": true,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false
+  },
+  {
+   "ref": "U6",
+   "kind": "ic",
+   "package": "DFN-8",
+   "pins": [
+    "V3V3",
+    "GND",
+    "I2C_SCL",
+    "I2C_SDA",
+    "SENSOR_INT"
+   ],
+   "polarized": true,
+   "polarity_mark": true,
+   "hidden_joints": true,
+   "bscan": false,
+   "bsdl": false
+  },
+  {
+   "ref": "L1",
+   "kind": "inductor",
+   "package": "1210",
+   "pins": [
+    "SW_NODE",
+    "V3V3"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "4.7uH",
+   "tolerance": 0.2
+  },
+  {
+   "ref": "Y1",
+   "kind": "crystal",
+   "package": "3225",
+   "pins": [
+    "XTAL_IN",
+    "XTAL_OUT"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false
+  },
+  {
+   "ref": "D1",
+   "kind": "led",
+   "package": "0603",
+   "pins": [
+    "V3V3",
+    "LED_K"
+   ],
+   "polarized": true,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false
+  },
+  {
+   "ref": "D2",
+   "kind": "diode",
+   "package": "SMB",
+   "pins": [
+    "VIN_12V",
+    "GND"
+   ],
+   "polarized": true,
+   "polarity_mark": false,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false
+  },
+  {
+   "ref": "D3",
+   "kind": "diode",
+   "package": "SMA",
+   "pins": [
+    "VIN_RAW",
+    "VIN_12V"
+   ],
+   "polarized": true,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false
+  },
+  {
+   "ref": "J1",
+   "kind": "connector",
+   "package": "2-pin",
+   "pins": [
+    "VIN_RAW",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false
+  },
+  {
+   "ref": "J2",
+   "kind": "connector",
+   "package": "USB-C",
+   "pins": [
+    "USB_DP",
+    "USB_DN",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false
+  },
+  {
+   "ref": "J3",
+   "kind": "connector",
+   "package": "JTAG-10",
+   "pins": [
+    "JTAG_TDI",
+    "JTAG_TDO",
+    "JTAG_TCK",
+    "JTAG_TMS",
+    "JTAG_TRST_N",
+    "RESET_N",
+    "V3V3",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false
+  },
+  {
+   "ref": "J5",
+   "kind": "connector",
+   "package": "RJ45",
+   "pins": [
+    "ETH_TX_P",
+    "ETH_TX_N",
+    "ETH_RX_P",
+    "ETH_RX_N",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false
+  },
+  {
+   "ref": "R1",
+   "kind": "resistor",
+   "package": "0402",
+   "pins": [
+    "SENSOR_INT",
+    "V3V3"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "10k",
+   "tolerance": 0.01
+  },
+  {
+   "ref": "R2",
+   "kind": "resistor",
+   "package": "0402",
+   "pins": [
+    "SPI_CS_N",
+    "V3V3"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "10k",
+   "tolerance": 0.01
+  },
+  {
+   "ref": "R3",
+   "kind": "resistor",
+   "package": "0402",
+   "pins": [
+    "V3V3",
+    "FB_3V3"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "100k",
+   "tolerance": 0.01
+  },
+  {
+   "ref": "R4",
+   "kind": "resistor",
+   "package": "0402",
+   "pins": [
+    "FB_3V3",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "22.1k",
+   "tolerance": 0.01
+  },
+  {
+   "ref": "R5",
+   "kind": "resistor",
+   "package": "0402",
+   "pins": [
+    "V1V8",
+    "FB_1V8"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "100k",
+   "tolerance": 0.01
+  },
+  {
+   "ref": "R6",
+   "kind": "resistor",
+   "package": "0402",
+   "pins": [
+    "FB_1V8",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "80.6k",
+   "tolerance": 0.01
+  },
+  {
+   "ref": "R7",
+   "kind": "resistor",
+   "package": "0402",
+   "pins": [
+    "I2C_SDA",
+    "V3V3"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "4.7k",
+   "tolerance": 0.01
+  },
+  {
+   "ref": "R8",
+   "kind": "resistor",
+   "package": "0402",
+   "pins": [
+    "I2C_SCL",
+    "V3V3"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "4.7k",
+   "tolerance": 0.01
+  },
+  {
+   "ref": "R9",
+   "kind": "resistor",
+   "package": "0402",
+   "pins": [
+    "JTAG_TMS",
+    "V3V3"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "10k",
+   "tolerance": 0.01
+  },
+  {
+   "ref": "R10",
+   "kind": "resistor",
+   "package": "0402",
+   "pins": [
+    "LED_K",
+    "LED_N"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "1k",
+   "tolerance": 0.01
+  },
+  {
+   "ref": "R11",
+   "kind": "resistor",
+   "package": "0402",
+   "pins": [
+    "RESET_N",
+    "V3V3"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "10k",
+   "tolerance": 0.01
+  },
+  {
+   "ref": "R12",
+   "kind": "resistor",
+   "package": "0402",
+   "pins": [
+    "JTAG_TCK",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "10k",
+   "tolerance": 0.01
+  },
+  {
+   "ref": "C1",
+   "kind": "capacitor",
+   "package": "CASE-D",
+   "pins": [
+    "VIN_12V",
+    "GND"
+   ],
+   "polarized": true,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "100nF",
+   "tolerance": 0.1
+  },
+  {
+   "ref": "C2",
+   "kind": "capacitor",
+   "package": "0402",
+   "pins": [
+    "V3V3",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "100nF",
+   "tolerance": 0.1
+  },
+  {
+   "ref": "C3",
+   "kind": "capacitor",
+   "package": "0402",
+   "pins": [
+    "V3V3",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "100nF",
+   "tolerance": 0.1
+  },
+  {
+   "ref": "C4",
+   "kind": "capacitor",
+   "package": "0402",
+   "pins": [
+    "V1V8",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "100nF",
+   "tolerance": 0.1
+  },
+  {
+   "ref": "C5",
+   "kind": "capacitor",
+   "package": "0402",
+   "pins": [
+    "V3V3",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "100nF",
+   "tolerance": 0.1
+  },
+  {
+   "ref": "C6",
+   "kind": "capacitor",
+   "package": "0402",
+   "pins": [
+    "V3V3",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "100nF",
+   "tolerance": 0.1
+  },
+  {
+   "ref": "C7",
+   "kind": "capacitor",
+   "package": "0402",
+   "pins": [
+    "V3V3",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "100nF",
+   "tolerance": 0.1
+  },
+  {
+   "ref": "C8",
+   "kind": "capacitor",
+   "package": "0402",
+   "pins": [
+    "V1V8",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "100nF",
+   "tolerance": 0.1
+  },
+  {
+   "ref": "C9",
+   "kind": "capacitor",
+   "package": "0402",
+   "pins": [
+    "XTAL_IN",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "100nF",
+   "tolerance": 0.1
+  },
+  {
+   "ref": "C10",
+   "kind": "capacitor",
+   "package": "0402",
+   "pins": [
+    "XTAL_OUT",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "100nF",
+   "tolerance": 0.1
+  },
+  {
+   "ref": "C11",
+   "kind": "capacitor",
+   "package": "0402",
+   "pins": [
+    "RESET_N",
+    "GND"
+   ],
+   "polarized": false,
+   "polarity_mark": true,
+   "hidden_joints": false,
+   "bscan": false,
+   "bsdl": false,
+   "value": "100nF",
+   "tolerance": 0.1
+  }
+ ],
+ "nets": {
+  "ETH_MDC": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "ETH_MDIO": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "ETH_RX_N": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "ETH_RX_P": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "ETH_TX_N": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "ETH_TX_P": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "FB_1V8": {
+   "kind": "signal",
+   "test_point": "TP19"
+  },
+  "FB_3V3": {
+   "kind": "signal",
+   "test_point": "TP18"
+  },
+  "GND": {
+   "kind": "ground",
+   "test_point": "TP2"
+  },
+  "I2C_SCL": {
+   "kind": "signal",
+   "test_point": "TP7"
+  },
+  "I2C_SDA": {
+   "kind": "signal",
+   "test_point": "TP8"
+  },
+  "JTAG_TCK": {
+   "kind": "signal",
+   "test_point": "TP4"
+  },
+  "JTAG_TDI": {
+   "kind": "signal",
+   "test_point": "TP3"
+  },
+  "JTAG_TDO": {
+   "kind": "signal",
+   "test_point": "TP16"
+  },
+  "JTAG_TMS": {
+   "kind": "signal",
+   "test_point": "TP5"
+  },
+  "JTAG_TRST_N": {
+   "kind": "signal",
+   "test_point": "TP6"
+  },
+  "JTAG_U1_U2": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "LED_K": {
+   "kind": "signal",
+   "test_point": "TP20"
+  },
+  "LED_N": {
+   "kind": "signal",
+   "test_point": "TP13"
+  },
+  "RESET_N": {
+   "kind": "signal",
+   "test_point": "TP14"
+  },
+  "RMII_CRS_DV": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "RMII_REFCLK": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "RMII_RXD0": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "RMII_RXD1": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "RMII_TXD0": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "RMII_TXD1": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "SENSOR_INT": {
+   "kind": "signal",
+   "test_point": "TP15"
+  },
+  "SPI_CLK": {
+   "kind": "signal",
+   "test_point": "TP9"
+  },
+  "SPI_CS_N": {
+   "kind": "signal",
+   "test_point": "TP12"
+  },
+  "SPI_MISO": {
+   "kind": "signal",
+   "test_point": "TP11"
+  },
+  "SPI_MOSI": {
+   "kind": "signal",
+   "test_point": "TP10"
+  },
+  "SW_NODE": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "USB_DN": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "USB_DP": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "V1V8": {
+   "kind": "power",
+   "test_point": null
+  },
+  "V3V3": {
+   "kind": "power",
+   "test_point": "TP1"
+  },
+  "VIN_12V": {
+   "kind": "power",
+   "test_point": "TP17"
+  },
+  "VIN_RAW": {
+   "kind": "power",
+   "test_point": "TP21"
+  },
+  "XTAL_IN": {
+   "kind": "signal",
+   "test_point": null
+  },
+  "XTAL_OUT": {
+   "kind": "signal",
+   "test_point": null
+  }
+ },
+ "debug_header": "J3",
+ "waivers": {
+  "DFT-02": {
+   "nets": [
+    "ETH_TX_P",
+    "ETH_TX_N",
+    "ETH_RX_P",
+    "ETH_RX_N",
+    "USB_DP",
+    "USB_DN",
+    "XTAL_IN",
+    "XTAL_OUT",
+    "SW_NODE"
+   ],
+   "rationale": "High-speed, crystal and switching nets are not probed (test points degrade signal integrity or EMI); covered by X-ray, functional link and clock tests."
+  }
+ }
+}
