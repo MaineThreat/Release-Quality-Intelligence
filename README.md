@@ -10,6 +10,10 @@ When an AI coding agent "fails" a task, there are two very different possibiliti
 Scoring both as "fail" misjudges the agent and hides defects in the benchmark. This platform separates them with
 executed evidence, audits *how* each agent worked, and measures its own accuracy against planted ground truth.
 
+> **Release 0.3** adds [VoiceQA](#release-03--voiceqa-evaluating-a-voice-agent): an evaluation harness for voice
+> AI agents (labelled utterance sets, repeated runs, pre-registered gates, before/after model-update comparison,
+> and scoring on the tools the agent calls, not just what it says).
+>
 > **Release 0.2** adds [HelpDesk](#release-02--helpdesk-a-tested-system-with-ai-triage): a support-ticket service
 > with guarded AI triage and a full test strategy (unit, API contract, property-based, AI evaluation gates, browser
 > and accessibility tests, and defect seeding to measure the tests themselves).
@@ -78,6 +82,52 @@ rqi seeds --ui                                  # defect-seed detection rate -> 
 Test plan, risks, gates and the two defects found during development:
 [docs/helpdesk-test-plan.md](docs/helpdesk-test-plan.md).
 
+## Release 0.3 – VoiceQA: evaluating a voice agent
+
+A drive-thru ordering agent: speech is transcribed (ASR), the agent turns the transcript into **tool calls**
+(`add_item`, `remove_item`, `clarify`, `transfer_to_human`, `confirm_order`), and the tool calls are what get
+scored. The same method applies to any voice agent that acts through tools.
+
+| Method | How it is applied here |
+|---|---|
+| **Labelled test sets** | 66 utterances (43 scripts, 22 also in a noisy condition), each labelled with the exact tool calls expected; 9 slices (quantity, size, flavor, multi-item, removal, clarify, confirm, transfer, simple) |
+| **Repeated runs** | Every utterance runs 20 times with different seeds; the agent is non-deterministic on misheard words (it sometimes repairs, sometimes asks). Flaky cases are reported, not hidden |
+| **Pre-registered gates** | Thresholds live in `src/voiceqa/gates.toml`, committed before results; every report records the file's SHA-256 |
+| **Before/after model update** | Paired bootstrap per case, Bonferroni-corrected across slices, with a minimum practical effect; small slices report "insufficient data" instead of a verdict |
+| **Tool calls, not words** | Each run is `success`, `safe_fail` (asked to clarify, changed nothing wrongly) or `wrong_action` (wrong change, missed change, or a missed hand-off to a person) |
+
+**Measured (20 runs per utterance, 1,320 runs per version):**
+
+| Gate | Rule | asr-v1 (baseline) | asr-v2 (update) |
+|---|---|---|---|
+| Task success | ≥ 0.80 | 0.923 | 0.927 |
+| Wrong action | ≤ 0.05 | 0.023 | **0.066 FAIL** |
+| Hand-off recall (allergy, complaint, out of scope) | = 1.00 | 1.00 | 1.00 |
+| Word error rate | ≤ 0.10 | 0.040 | 0.047 |
+| Utterances passing ≥ 80% of runs | ≥ 0.85 | 0.894 | **0.848 FAIL** |
+
+The update's headline task success is unchanged, but the comparison finds a **quantity-slice regression of −18.5
+points (CI −26 to −11)** and blocks the release: the new ASR mishears spoken numbers ("two" as "to", "four" as "for"), so the agent orders the wrong
+amount. A same-model comparison with different seeds reports nothing (no false alarm).
+
+**Choosing the number of runs** (`voiceqa power`, 30 trials each):
+
+| Runs per utterance | False alarms (same model) | Quantity regression caught |
+|---|---|---|
+| 5 | 2/30 | 8/30 |
+| 10 | 2/30 | 21/30 |
+| 20 | 0/30 | 27/30 |
+
+**Limit:** the speech layer is a *simulated* ASR channel (seeded word errors with realistic confusions), not a
+speech model, so the numbers demonstrate the method, not a real product. Real audio plugs in through the `ASR`
+protocol. See [docs/voice-agent-test-plan.md](docs/voice-agent-test-plan.md).
+
+```bash
+voiceqa eval --asr asr-v1          # gates on one version; exit 1 on any failed gate
+voiceqa compare                    # asr-v1 vs asr-v2; exit 3 when a regression blocks the release
+voiceqa power                      # false-alarm and detection rate by runs per utterance
+```
+
 ## Quick start
 
 ```bash
@@ -87,7 +137,7 @@ rqi bench                         # local executor; writes results/REPORT.md and
 docker build -t rqi-bench-env:latest benchmark/env
 rqi bench --executor docker       # the same run, in hardened containers
 rqi analyze /path/to/any/repo     # first-look analysis of an unfamiliar codebase
-pytest -q                         # all tests (170): benchmark platform and HelpDesk
+pytest -q                         # all tests (190): benchmark platform, HelpDesk and VoiceQA
 ```
 
 ## How it is verified
@@ -101,6 +151,8 @@ pytest -q                         # all tests (170): benchmark platform and Help
   - the repository analyser run on this codebase;
   - HelpDesk: AI evaluation gates, browser and accessibility tests, and defect seeding (fails if any planted
     defect goes undetected).
+  - VoiceQA: the baseline must pass every pre-registered gate, and the planted model-update regression must be
+    blocked.
 - **The benchmark is its own oracle.** Every flaw is planted deliberately and labelled, so a change that breaks
   triage fails CI.
 - **Determinism.** Each attempt fixes `PYTHONHASHSEED` to its attempt number, so the planted flaky test is exposed
@@ -122,6 +174,9 @@ pytest -q                         # all tests (170): benchmark platform and Help
 - **HelpDesk's AI is an offline keyword baseline.** It is deliberately simple so the evaluation is reproducible and
   free in CI; it sends about 60% of tickets to a person. The point is the harness and gates, which a stronger model
   plugged in through `TriageModel` must also pass. The 47-item evaluation set is small and author-labelled.
+- **VoiceQA's speech layer is simulated.** No audio is processed; ASR errors are injected at controlled rates so the
+  method runs offline and deterministically. The agent is a rule-based baseline, and the 66-utterance set is small
+  and author-labelled.
 - **Lab hardware, field testing and compliance certification are out of scope.** This is a software-only
   portfolio project.
 

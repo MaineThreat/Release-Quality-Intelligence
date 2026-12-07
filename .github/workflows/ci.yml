@@ -21,12 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -e ".[dev]" bandit==1.9.4 pip-audit==2.10.1
-      - run: ruff check src tests tests_helpdesk
+      - run: ruff check src tests tests_helpdesk tests_voice
       - name: Bandit (fails on any unexplained medium+ finding)
         run: bandit -r src -ll -ii
       - run: pip-audit . --progress-spinner off
       - run: rqi validate
-      - run: pytest -q --cov=rqi --cov=helpdesk --cov-report=term --cov-report=xml --junitxml=junit.xml
+      - run: pytest -q --cov=rqi --cov=helpdesk --cov=voiceqa --cov-report=term --cov-report=xml --junitxml=junit.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: test-results, path: "junit.xml\ncoverage.xml" }
@@ -72,3 +72,24 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: helpdesk-report, path: results/ }
+
+  voice-agent:
+    name: Voice agent - pre-registered gates and model-update regression check
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e .
+      - name: Baseline must pass every pre-registered gate
+        run: voiceqa eval --asr asr-v1 --out results
+      - name: Candidate model update must be blocked (exit 3 = regression found; anything else fails)
+        run: |
+          set +e; voiceqa compare --baseline asr-v1 --candidate asr-v2 --out results; code=$?; set -e
+          test "$code" -eq 3
+      - name: Candidate gate report (expected to fail the wrong-action gate)
+        run: voiceqa eval --asr asr-v2 --out results || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: voice-agent-report, path: results/ }

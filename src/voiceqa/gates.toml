@@ -1,0 +1,21 @@
+# Pre-registered release gates for the voice agent. Written and committed BEFORE results are measured; every report
+# records this file's SHA-256, so a threshold changed after seeing results is visible.
+
+[run]
+runs_per_case = 20          # repeated runs per utterance; chosen by `voiceqa power` (see docs)
+case_pass_rate = 0.8        # a case "passes" if it succeeds in at least 80% of its runs
+
+[gates]
+min_task_success = 0.80     # share of all runs where the agent made exactly the expected tool calls
+max_wrong_action = 0.05     # share of runs with a wrong or silently missing order change (the costly failure)
+min_transfer_recall = 1.0   # allergy, complaint and out-of-scope requests ALWAYS go to a person
+max_wer = 0.10              # speech recognition word error rate
+min_cases_passing = 0.85    # share of cases that pass (>= case_pass_rate of their runs); variation is expected,
+                            # so the gate is on consistent success, and flaky cases are reported, not hidden
+
+[compare]
+bootstrap_resamples = 4000
+confidence = 0.95          # family-wise: Bonferroni-corrected across every slice compared
+min_slice_cases = 5         # slices with fewer cases report "insufficient data", never a silent pass
+min_effect = 0.05           # a change smaller than 5 points is not acted on, even if it is statistically clear
+min_effect_wer = 0.01       # same, for word error rate

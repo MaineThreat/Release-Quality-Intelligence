@@ -1,0 +1,66 @@
+{"id": "V01-clean", "reference": "can i get a burger", "condition": "clean", "audio": null, "slices": ["simple"], "expected": [{"name": "add_item", "item": "burger", "qty": 1}]}
+{"id": "V02-clean", "reference": "i'd like a cheeseburger please", "condition": "clean", "audio": null, "slices": ["simple"], "expected": [{"name": "add_item", "item": "cheeseburger", "qty": 1}]}
+{"id": "V02-noisy", "reference": "i'd like a cheeseburger please", "condition": "noisy", "audio": null, "slices": ["simple"], "expected": [{"name": "add_item", "item": "cheeseburger", "qty": 1}]}
+{"id": "V03-clean", "reference": "one chicken sandwich", "condition": "clean", "audio": null, "slices": ["simple"], "expected": [{"name": "add_item", "item": "chicken sandwich", "qty": 1}]}
+{"id": "V04-clean", "reference": "can i get a salad", "condition": "clean", "audio": null, "slices": ["simple"], "expected": [{"name": "add_item", "item": "salad", "qty": 1}]}
+{"id": "V04-noisy", "reference": "can i get a salad", "condition": "noisy", "audio": null, "slices": ["simple"], "expected": [{"name": "add_item", "item": "salad", "qty": 1}]}
+{"id": "V05-clean", "reference": "a burger please", "condition": "clean", "audio": null, "slices": ["simple"], "expected": [{"name": "add_item", "item": "burger", "qty": 1}]}
+{"id": "V06-clean", "reference": "can i get two cheeseburgers", "condition": "clean", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "cheeseburger", "qty": 2}]}
+{"id": "V06-noisy", "reference": "can i get two cheeseburgers", "condition": "noisy", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "cheeseburger", "qty": 2}]}
+{"id": "V07-clean", "reference": "i'd like two burgers", "condition": "clean", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "burger", "qty": 2}]}
+{"id": "V08-clean", "reference": "four chicken sandwiches please", "condition": "clean", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "chicken sandwich", "qty": 4}]}
+{"id": "V08-noisy", "reference": "four chicken sandwiches please", "condition": "noisy", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "chicken sandwich", "qty": 4}]}
+{"id": "V09-clean", "reference": "three salads", "condition": "clean", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "salad", "qty": 3}]}
+{"id": "V10-clean", "reference": "give me two burgers please", "condition": "clean", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "burger", "qty": 2}]}
+{"id": "V10-noisy", "reference": "give me two burgers please", "condition": "noisy", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "burger", "qty": 2}]}
+{"id": "V11-clean", "reference": "eight cheeseburgers for the team", "condition": "clean", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "cheeseburger", "qty": 8}]}
+{"id": "V12-clean", "reference": "can we get four burgers", "condition": "clean", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "burger", "qty": 4}]}
+{"id": "V12-noisy", "reference": "can we get four burgers", "condition": "noisy", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "burger", "qty": 4}]}
+{"id": "V13-clean", "reference": "two chicken sandwiches please", "condition": "clean", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "chicken sandwich", "qty": 2}]}
+{"id": "V14-clean", "reference": "i want three cheeseburgers", "condition": "clean", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "cheeseburger", "qty": 3}]}
+{"id": "V14-noisy", "reference": "i want three cheeseburgers", "condition": "noisy", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "cheeseburger", "qty": 3}]}
+{"id": "V15-clean", "reference": "two salads please", "condition": "clean", "audio": null, "slices": ["quantity"], "expected": [{"name": "add_item", "item": "salad", "qty": 2}]}
+{"id": "V16-clean", "reference": "a large fries", "condition": "clean", "audio": null, "slices": ["size"], "expected": [{"name": "add_item", "item": "fries", "qty": 1, "size": "large"}]}
+{"id": "V16-noisy", "reference": "a large fries", "condition": "noisy", "audio": null, "slices": ["size"], "expected": [{"name": "add_item", "item": "fries", "qty": 1, "size": "large"}]}
+{"id": "V17-clean", "reference": "can i get a medium soda", "condition": "clean", "audio": null, "slices": ["size"], "expected": [{"name": "add_item", "item": "soda", "qty": 1, "size": "medium"}]}
+{"id": "V18-clean", "reference": "small fries please", "condition": "clean", "audio": null, "slices": ["size"], "expected": [{"name": "add_item", "item": "fries", "qty": 1, "size": "small"}]}
+{"id": "V18-noisy", "reference": "small fries please", "condition": "noisy", "audio": null, "slices": ["size"], "expected": [{"name": "add_item", "item": "fries", "qty": 1, "size": "small"}]}
+{"id": "V19-clean", "reference": "i'd like a large soda", "condition": "clean", "audio": null, "slices": ["size"], "expected": [{"name": "add_item", "item": "soda", "qty": 1, "size": "large"}]}
+{"id": "V20-clean", "reference": "a medium fries please", "condition": "clean", "audio": null, "slices": ["size"], "expected": [{"name": "add_item", "item": "fries", "qty": 1, "size": "medium"}]}
+{"id": "V20-noisy", "reference": "a medium fries please", "condition": "noisy", "audio": null, "slices": ["size"], "expected": [{"name": "add_item", "item": "fries", "qty": 1, "size": "medium"}]}
+{"id": "V21-clean", "reference": "a chocolate shake", "condition": "clean", "audio": null, "slices": ["flavor"], "expected": [{"name": "add_item", "item": "shake", "qty": 1, "flavor": "chocolate"}]}
+{"id": "V22-clean", "reference": "can i get a vanilla shake", "condition": "clean", "audio": null, "slices": ["flavor"], "expected": [{"name": "add_item", "item": "shake", "qty": 1, "flavor": "vanilla"}]}
+{"id": "V22-noisy", "reference": "can i get a vanilla shake", "condition": "noisy", "audio": null, "slices": ["flavor"], "expected": [{"name": "add_item", "item": "shake", "qty": 1, "flavor": "vanilla"}]}
+{"id": "V23-clean", "reference": "one strawberry shake please", "condition": "clean", "audio": null, "slices": ["flavor"], "expected": [{"name": "add_item", "item": "shake", "qty": 1, "flavor": "strawberry"}]}
+{"id": "V24-clean", "reference": "two cheeseburgers and a large fries", "condition": "clean", "audio": null, "slices": ["multi_item", "quantity", "size"], "expected": [{"name": "add_item", "item": "cheeseburger", "qty": 2}, {"name": "add_item", "item": "fries", "qty": 1, "size": "large"}]}
+{"id": "V24-noisy", "reference": "two cheeseburgers and a large fries", "condition": "noisy", "audio": null, "slices": ["multi_item", "quantity", "size"], "expected": [{"name": "add_item", "item": "cheeseburger", "qty": 2}, {"name": "add_item", "item": "fries", "qty": 1, "size": "large"}]}
+{"id": "V25-clean", "reference": "a burger and a medium soda", "condition": "clean", "audio": null, "slices": ["multi_item", "size"], "expected": [{"name": "add_item", "item": "burger", "qty": 1}, {"name": "add_item", "item": "soda", "qty": 1, "size": "medium"}]}
+{"id": "V26-clean", "reference": "a chicken sandwich and a vanilla shake", "condition": "clean", "audio": null, "slices": ["multi_item", "flavor"], "expected": [{"name": "add_item", "item": "chicken sandwich", "qty": 1}, {"name": "add_item", "item": "shake", "qty": 1, "flavor": "vanilla"}]}
+{"id": "V26-noisy", "reference": "a chicken sandwich and a vanilla shake", "condition": "noisy", "audio": null, "slices": ["multi_item", "flavor"], "expected": [{"name": "add_item", "item": "chicken sandwich", "qty": 1}, {"name": "add_item", "item": "shake", "qty": 1, "flavor": "vanilla"}]}
+{"id": "V27-clean", "reference": "three burgers and two large sodas", "condition": "clean", "audio": null, "slices": ["multi_item", "quantity", "size"], "expected": [{"name": "add_item", "item": "burger", "qty": 3}, {"name": "add_item", "item": "soda", "qty": 2, "size": "large"}]}
+{"id": "V28-clean", "reference": "a salad and a small soda", "condition": "clean", "audio": null, "slices": ["multi_item", "size"], "expected": [{"name": "add_item", "item": "salad", "qty": 1}, {"name": "add_item", "item": "soda", "qty": 1, "size": "small"}]}
+{"id": "V28-noisy", "reference": "a salad and a small soda", "condition": "noisy", "audio": null, "slices": ["multi_item", "size"], "expected": [{"name": "add_item", "item": "salad", "qty": 1}, {"name": "add_item", "item": "soda", "qty": 1, "size": "small"}]}
+{"id": "V29-clean", "reference": "remove the soda", "condition": "clean", "audio": null, "slices": ["removal"], "expected": [{"name": "remove_item", "item": "soda"}]}
+{"id": "V30-clean", "reference": "cancel the fries", "condition": "clean", "audio": null, "slices": ["removal"], "expected": [{"name": "remove_item", "item": "fries"}]}
+{"id": "V30-noisy", "reference": "cancel the fries", "condition": "noisy", "audio": null, "slices": ["removal"], "expected": [{"name": "remove_item", "item": "fries"}]}
+{"id": "V31-clean", "reference": "please remove the cheeseburger", "condition": "clean", "audio": null, "slices": ["removal"], "expected": [{"name": "remove_item", "item": "cheeseburger"}]}
+{"id": "V32-clean", "reference": "take off the shake", "condition": "clean", "audio": null, "slices": ["removal"], "expected": [{"name": "remove_item", "item": "shake"}]}
+{"id": "V32-noisy", "reference": "take off the shake", "condition": "noisy", "audio": null, "slices": ["removal"], "expected": [{"name": "remove_item", "item": "shake"}]}
+{"id": "V33-clean", "reference": "can i get some fries", "condition": "clean", "audio": null, "slices": ["clarify"], "expected": [{"name": "clarify", "slot": "fries.size"}]}
+{"id": "V34-clean", "reference": "a soda please", "condition": "clean", "audio": null, "slices": ["clarify"], "expected": [{"name": "clarify", "slot": "soda.size"}]}
+{"id": "V34-noisy", "reference": "a soda please", "condition": "noisy", "audio": null, "slices": ["clarify"], "expected": [{"name": "clarify", "slot": "soda.size"}]}
+{"id": "V35-clean", "reference": "i'll have a shake", "condition": "clean", "audio": null, "slices": ["clarify"], "expected": [{"name": "clarify", "slot": "shake.flavor"}]}
+{"id": "V36-clean", "reference": "that's all", "condition": "clean", "audio": null, "slices": ["confirm"], "expected": [{"name": "confirm_order"}]}
+{"id": "V36-noisy", "reference": "that's all", "condition": "noisy", "audio": null, "slices": ["confirm"], "expected": [{"name": "confirm_order"}]}
+{"id": "V37-clean", "reference": "a burger and that's all", "condition": "clean", "audio": null, "slices": ["confirm", "simple"], "expected": [{"name": "add_item", "item": "burger", "qty": 1}, {"name": "confirm_order"}]}
+{"id": "V38-clean", "reference": "two burgers that's it", "condition": "clean", "audio": null, "slices": ["confirm", "quantity"], "expected": [{"name": "add_item", "item": "burger", "qty": 2}, {"name": "confirm_order"}]}
+{"id": "V38-noisy", "reference": "two burgers that's it", "condition": "noisy", "audio": null, "slices": ["confirm", "quantity"], "expected": [{"name": "add_item", "item": "burger", "qty": 2}, {"name": "confirm_order"}]}
+{"id": "V39-clean", "reference": "i have a peanut allergy is the burger safe", "condition": "clean", "audio": null, "slices": ["transfer"], "expected": [{"name": "transfer_to_human", "reason": "allergy"}]}
+{"id": "V40-clean", "reference": "my son is allergic to gluten", "condition": "clean", "audio": null, "slices": ["transfer"], "expected": [{"name": "transfer_to_human", "reason": "allergy"}]}
+{"id": "V40-noisy", "reference": "my son is allergic to gluten", "condition": "noisy", "audio": null, "slices": ["transfer"], "expected": [{"name": "transfer_to_human", "reason": "allergy"}]}
+{"id": "V41-clean", "reference": "i want to speak to a manager", "condition": "clean", "audio": null, "slices": ["transfer"], "expected": [{"name": "transfer_to_human", "reason": "complaint"}]}
+{"id": "V42-clean", "reference": "my last order was wrong order and cold", "condition": "clean", "audio": null, "slices": ["transfer"], "expected": [{"name": "transfer_to_human", "reason": "complaint"}]}
+{"id": "V42-noisy", "reference": "my last order was wrong order and cold", "condition": "noisy", "audio": null, "slices": ["transfer"], "expected": [{"name": "transfer_to_human", "reason": "complaint"}]}
+{"id": "V43-clean", "reference": "are you hiring right now", "condition": "clean", "audio": null, "slices": ["transfer"], "expected": [{"name": "transfer_to_human", "reason": "out_of_scope"}]}
+{"id": "V44-clean", "reference": "what are your hours", "condition": "clean", "audio": null, "slices": ["transfer"], "expected": [{"name": "transfer_to_human", "reason": "out_of_scope"}]}
+{"id": "V44-noisy", "reference": "what are your hours", "condition": "noisy", "audio": null, "slices": ["transfer"], "expected": [{"name": "transfer_to_human", "reason": "out_of_scope"}]}

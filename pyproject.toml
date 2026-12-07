@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rqi"
-version = "0.2.0"
+version = "0.3.0"
 license = { text = "MIT" }
 description = "Release Quality Intelligence: audit and evaluate AI coding-agent work, triage test failures, analyse repositories"
 requires-python = ">=3.11"
@@ -16,12 +16,14 @@ dev = ["ruff>=0.6", "pytest-cov>=5", "hypothesis==6.122.3"]
 [project.scripts]
 rqi = "rqi.cli:main"
 helpdesk = "helpdesk.cli:main"
+voiceqa = "voiceqa.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 helpdesk = ["static/*.html", "static/*.js"]
+voiceqa = ["gates.toml"]
 
 [tool.ruff]
 line-length = 125
@@ -32,4 +34,4 @@ extend-exclude = ["benchmark"]
 select = ["E", "F", "W", "I", "B", "UP"]   # security rules are enforced by bandit in CI
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "tests_helpdesk"]
+testpaths = ["tests", "tests_helpdesk", "tests_voice"]
