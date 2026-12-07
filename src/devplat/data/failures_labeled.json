@@ -1,0 +1,333 @@
+[
+ {
+  "id": "F01",
+  "test": "test_update_changes_only_given_fields",
+  "message": "AssertionError: assert {'description': None, ...} == {'description': 'new', ...}",
+  "failing_frame": "tests_platform/test_contract.py:88",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "real_bug"
+ },
+ {
+  "id": "F02",
+  "test": "test_default_tier",
+  "message": "AssertionError: assert 'pro' == 'free'",
+  "failing_frame": "tests_platform/test_contract.py:41",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "real_bug"
+ },
+ {
+  "id": "F03",
+  "test": "test_delete_then_404",
+  "message": "AssertionError: assert 200 == 404",
+  "failing_frame": "tests_platform/test_contract.py:120",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "real_bug"
+ },
+ {
+  "id": "F04",
+  "test": "TestAccProject_lifecycle",
+  "message": "Provider produced inconsistent result after apply: .description: was cty.StringVal(\"x\"), but now null",
+  "failing_frame": "internal/provider/provider_test.go:117",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "real_bug"
+ },
+ {
+  "id": "F05",
+  "test": "test_create_project",
+  "message": "KeyError: 'created_at'",
+  "failing_frame": "src/devplat/server.py:131",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "real_bug",
+  "note": "KeyError, but raised in product code"
+ },
+ {
+  "id": "F06",
+  "test": "console: empty state",
+  "message": "Error: expect(locator).toBeVisible() failed: locator('#empty') not visible",
+  "failing_frame": "tests_platform/ui/console.spec.js:31",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "real_bug"
+ },
+ {
+  "id": "F07",
+  "test": "test_cli_json_output",
+  "message": "json.decoder.JSONDecodeError: Expecting value: line 1 column 1",
+  "failing_frame": "src/devplat/cli.py:79",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "real_bug"
+ },
+ {
+  "id": "F08",
+  "test": "test_list_newest_first",
+  "message": "AssertionError: assert ['older', 'newer'] == ['newer', 'older']",
+  "failing_frame": "tests_platform/test_contract.py:60",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "real_bug"
+ },
+ {
+  "id": "F09",
+  "test": "test_mcp_tools_list",
+  "message": "AssertionError: 'description' not in inputSchema.properties",
+  "failing_frame": "tests_platform/test_mcp.py:25",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "real_bug"
+ },
+ {
+  "id": "F10",
+  "test": "test_export_large_project",
+  "message": "Timeout: request did not complete in 30s (every run; endpoint loops on >1000 items)",
+  "failing_frame": "tests_platform/test_scale.py:14",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "real_bug",
+  "note": "timeout, but deterministic"
+ },
+ {
+  "id": "F11",
+  "test": "test_health_after_deploy",
+  "message": "httpx.HTTPStatusError: 503 Service Unavailable from /v1/projects (server raised ZeroDivisionError)",
+  "failing_frame": "tests_platform/test_smoke.py:9",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "real_bug",
+  "note": "503 caused by the product - the rules call this environment"
+ },
+ {
+  "id": "F12",
+  "test": "test_update_name_conflict",
+  "message": "AssertionError: assert 200 == 409",
+  "failing_frame": "tests_platform/test_contract.py:99",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "real_bug"
+ },
+ {
+  "id": "F13",
+  "test": "test_poll_until_ready",
+  "message": "AssertionError: job not ready after timeout (took 1.12s)",
+  "failing_frame": "tests_flaky_demo/test_demo.py:47",
+  "passed_on_rerun": true,
+  "fail_rate": 0.25,
+  "label": "flaky"
+ },
+ {
+  "id": "F14",
+  "test": "test_uses_state_from_earlier_test",
+  "message": "AssertionError: cache empty: depends on test order",
+  "failing_frame": "tests_flaky_demo/test_demo.py:41",
+  "passed_on_rerun": true,
+  "fail_rate": 0.5,
+  "label": "flaky"
+ },
+ {
+  "id": "F15",
+  "test": "console: create project",
+  "message": "TimeoutError: locator.click: Timeout 5000ms exceeded",
+  "failing_frame": "tests_platform/ui/console.spec.js:52",
+  "passed_on_rerun": true,
+  "fail_rate": 0.04,
+  "label": "flaky"
+ },
+ {
+  "id": "F16",
+  "test": "test_websocket_events",
+  "message": "AssertionError: expected 3 events, got 2",
+  "failing_frame": "tests/test_events.py:30",
+  "passed_on_rerun": true,
+  "fail_rate": 0.1,
+  "label": "flaky"
+ },
+ {
+  "id": "F17",
+  "test": "TestAccProject_recreated",
+  "message": "Error: timeout while waiting for state to become 'ready'",
+  "failing_frame": "internal/provider/provider_test.go:160",
+  "passed_on_rerun": false,
+  "fail_rate": 0.08,
+  "label": "flaky",
+  "note": "never passed within the rerun window, but fails 8% of runs"
+ },
+ {
+  "id": "F18",
+  "test": "test_sorted_by_created_at",
+  "message": "AssertionError: assert ['b', 'a'] == ['a', 'b'] (same-second timestamps)",
+  "failing_frame": "tests/test_list.py:12",
+  "passed_on_rerun": false,
+  "fail_rate": 0.3,
+  "label": "flaky",
+  "note": "ordering flake with no timing words - the rules call this a real bug"
+ },
+ {
+  "id": "F19",
+  "test": "test_parallel_create",
+  "message": "AssertionError: assert 409 == 201",
+  "failing_frame": "tests/test_parallel.py:22",
+  "passed_on_rerun": true,
+  "fail_rate": 0.15,
+  "label": "flaky"
+ },
+ {
+  "id": "F20",
+  "test": "test_cache_ttl",
+  "message": "AssertionError: stale value returned (race between expiry and read)",
+  "failing_frame": "tests/test_cache.py:18",
+  "passed_on_rerun": false,
+  "fail_rate": 0.2,
+  "label": "flaky"
+ },
+ {
+  "id": "F21",
+  "test": "test_metrics_backend_reachable",
+  "message": "ConnectionRefusedError: [Errno 111] Connection refused",
+  "failing_frame": "tests_flaky_demo/test_demo.py:52",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "environment"
+ },
+ {
+  "id": "F22",
+  "test": "terraform init",
+  "message": "Error: Failed to query available provider packages: could not connect to registry.terraform.io: Temporary failure in name resolution",
+  "failing_frame": "ci/terraform",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "environment"
+ },
+ {
+  "id": "F23",
+  "test": "pip install",
+  "message": "OSError: [Errno 28] No space left on device",
+  "failing_frame": "ci/setup",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "environment"
+ },
+ {
+  "id": "F24",
+  "test": "test_server_start",
+  "message": "OSError: [Errno 98] Address already in use",
+  "failing_frame": "tests_platform/conftest.py:20",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "environment"
+ },
+ {
+  "id": "F25",
+  "test": "docker build",
+  "message": "Error response from daemon: could not pull image python:3.12-slim: 429 Too Many Requests",
+  "failing_frame": "ci/docker",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "environment"
+ },
+ {
+  "id": "F26",
+  "test": "playwright install",
+  "message": "Error: certificate verify failed: unable to get local issuer certificate",
+  "failing_frame": "ci/node",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "environment"
+ },
+ {
+  "id": "F27",
+  "test": "job",
+  "message": "The runner lost communication with the server",
+  "failing_frame": "ci/runner",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "environment"
+ },
+ {
+  "id": "F28",
+  "test": "test_upload",
+  "message": "httpx.ConnectTimeout: timed out connecting to storage.internal",
+  "failing_frame": "tests/test_upload.py:31",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "environment"
+ },
+ {
+  "id": "F29",
+  "test": "test_update_keeps_region",
+  "message": "KeyError: 'regoin'",
+  "failing_frame": "tests_flaky_demo/test_demo.py:61",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "test_bug"
+ },
+ {
+  "id": "F30",
+  "test": "test_cli_create",
+  "message": "NameError: name 'projct_id' is not defined",
+  "failing_frame": "tests_platform/test_cli.py:44",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "test_bug"
+ },
+ {
+  "id": "F31",
+  "test": "test_mcp_call",
+  "message": "fixture 'mcp_server' not found",
+  "failing_frame": "tests_platform/test_mcp.py:12",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "test_bug"
+ },
+ {
+  "id": "F32",
+  "test": "test_specdiff",
+  "message": "AttributeError: 'list' object has no attribute 'items'",
+  "failing_frame": "tests_platform/test_specdiff.py:70",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "test_bug"
+ },
+ {
+  "id": "F33",
+  "test": "test_flake_runner",
+  "message": "TypeError: run() missing 1 required positional argument: 'runs'",
+  "failing_frame": "tests_platform/test_flake.py:15",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "test_bug"
+ },
+ {
+  "id": "F34",
+  "test": "test_console_tokens",
+  "message": "ModuleNotFoundError: No module named 'cssutils'",
+  "failing_frame": "tests_platform/test_explore.py:3",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "test_bug"
+ },
+ {
+  "id": "F35",
+  "test": "test_webhook",
+  "message": "ConnectionRefusedError: [Errno 111] Connection refused (test hard-codes port 8000; server is on a random port)",
+  "failing_frame": "tests/test_webhook.py:9",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "test_bug",
+  "note": "looks like environment"
+ },
+ {
+  "id": "F36",
+  "test": "test_expected_message",
+  "message": "AssertionError: assert 'Name must be 3-40 characters...' == 'Name must be 3-50 characters...' (expected string copied from an old spec)",
+  "failing_frame": "tests/test_copy.py:22",
+  "passed_on_rerun": false,
+  "fail_rate": 1.0,
+  "label": "test_bug",
+  "note": "assertion failure caused by a stale expectation in the test"
+ }
+]

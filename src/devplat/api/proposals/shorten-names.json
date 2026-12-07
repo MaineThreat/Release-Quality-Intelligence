@@ -1,0 +1,6 @@
+{"title": "Limit names to 30 characters and drop ap-south (breaking, not declared)",
+ "edits": [
+  {"path": "info/version", "value": "1.2.0"},
+  {"path": "components/schemas/ProjectCreate/properties/name/maxLength", "value": 30},
+  {"path": "components/schemas/ProjectCreate/properties/region/enum", "value": ["us-east", "eu-west"]}
+ ]}

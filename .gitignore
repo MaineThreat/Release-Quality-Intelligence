@@ -8,3 +8,4 @@ results/
 coverage.xml
 node_modules/
 .hypothesis/
+terraform-provider-devplat/terraform-provider-devplat

@@ -1,0 +1,47 @@
+/* Design system v2 tokens (--ds-*). The v1 -> v2 migration map lives in devplat/design_tokens.json; the design-system
+   check fails if any v1 token is referenced here. */
+:root {
+  --ds-color-bg: #f7f7f8;
+  --ds-color-surface: #ffffff;
+  --ds-color-text: #1b1d21;
+  --ds-color-text-subtle: #545a63;
+  --ds-color-border: #c9ccd1;
+  --ds-color-action: #1d4ed8;
+  --ds-color-action-text: #ffffff;
+  --ds-color-danger: #b42318;
+  --ds-color-danger-bg: #fef3f2;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-radius: 6px;
+  --ds-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--ds-font); background: var(--ds-color-bg); color: var(--ds-color-text); }
+.bar { background: var(--ds-color-text); color: var(--ds-color-surface); padding: var(--ds-space-3) var(--ds-space-4); }
+.brand { font-weight: 700; }
+main { max-width: 960px; margin: 0 auto; padding: var(--ds-space-4); }
+.card { background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius); padding: var(--ds-space-4); }
+form { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--ds-space-2) var(--ds-space-3); align-items: center; }
+form .help { grid-column: 2; margin: -4px 0 0; }
+form button { grid-column: 2; justify-self: start; }
+input, select { font: inherit; width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius); }
+input[aria-invalid="true"] { border-color: var(--ds-color-danger); }
+button { font: inherit; padding: 8px 14px; border-radius: var(--ds-radius); border: 1px solid var(--ds-color-action);
+  background: var(--ds-color-action); color: var(--ds-color-action-text); cursor: pointer; }
+button.secondary { background: var(--ds-color-surface); color: var(--ds-color-danger); border-color: var(--ds-color-danger); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--ds-color-action); outline-offset: 2px; }
+.help { color: var(--ds-color-text-subtle); font-size: 0.9em; }
+.error { margin-top: var(--ds-space-3); padding: var(--ds-space-3); border-radius: var(--ds-radius); background: var(--ds-color-danger-bg); color: var(--ds-color-danger); }
+.status { min-height: 1.2em; color: var(--ds-color-text-subtle); }
+.empty { border: 1px dashed var(--ds-color-border); border-radius: var(--ds-radius); padding: var(--ds-space-4); text-align: center; }
+.empty-title { font-weight: 600; margin: 0 0 var(--ds-space-2); }
+table { width: 100%; border-collapse: collapse; background: var(--ds-color-surface); }
+th, td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-color-border); white-space: nowrap; }
+td.desc { white-space: normal; min-width: 12em; }
+.table-wrap { overflow-x: auto; position: relative; }   /* wide tables scroll inside their region, never the page; relative keeps the absolutely positioned .sr-only header label inside the scroller (finding X-6) */
+@media (max-width: 560px) {
+  form { grid-template-columns: minmax(0, 1fr); }
+  form .help, form button { grid-column: 1; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

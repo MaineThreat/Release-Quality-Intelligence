@@ -1,0 +1,220 @@
+{
+ "comment": "Shared behaviour scenarios. Every surface (raw API, generated client, CLI, MCP) runs these against a fresh server and must produce identical normalised results that also match `expect`. The Console Playwright suite and the Terraform acceptance tests read the `defaults` block so they assert the same product behaviour. `@N.field` refers to the result of step N.",
+ "defaults": {
+  "tier": "free",
+  "description": null
+ },
+ "scenarios": [
+  {
+   "name": "create uses documented defaults",
+   "steps": [
+    {
+     "op": "create_project",
+     "args": {
+      "name": "web-app",
+      "region": "us-east"
+     },
+     "expect": {
+      "name": "web-app",
+      "region": "us-east",
+      "tier": "free",
+      "description": null
+     }
+    }
+   ]
+  },
+  {
+   "name": "create round-trips every optional field",
+   "steps": [
+    {
+     "op": "create_project",
+     "args": {
+      "name": "billing",
+      "region": "eu-west",
+      "tier": "pro",
+      "description": "Invoices and payments"
+     }
+    },
+    {
+     "op": "get_project",
+     "args": {
+      "project_id": "@0.id"
+     },
+     "expect": {
+      "tier": "pro",
+      "description": "Invoices and payments",
+      "region": "eu-west"
+     }
+    }
+   ]
+  },
+  {
+   "name": "name at the 40-character limit is accepted",
+   "steps": [
+    {
+     "op": "create_project",
+     "args": {
+      "name": "a234567890123456789012345678901234567890",
+      "region": "ap-south"
+     },
+     "expect": {
+      "name": "a234567890123456789012345678901234567890"
+     }
+    }
+   ]
+  },
+  {
+   "name": "name over the limit is rejected with the catalog message",
+   "steps": [
+    {
+     "op": "create_project",
+     "args": {
+      "name": "a2345678901234567890123456789012345678901",
+      "region": "ap-south"
+     },
+     "expect": {
+      "error": "invalid_argument",
+      "message": "Name must be 3-40 characters of lowercase letters, digits and hyphens, starting with a letter."
+     }
+    }
+   ]
+  },
+  {
+   "name": "uppercase name is rejected",
+   "steps": [
+    {
+     "op": "create_project",
+     "args": {
+      "name": "WebApp",
+      "region": "us-east"
+     },
+     "expect": {
+      "error": "invalid_argument",
+      "message": "Name must be 3-40 characters of lowercase letters, digits and hyphens, starting with a letter."
+     }
+    }
+   ]
+  },
+  {
+   "name": "duplicate name conflicts",
+   "steps": [
+    {
+     "op": "create_project",
+     "args": {
+      "name": "dup",
+      "region": "us-east"
+     }
+    },
+    {
+     "op": "create_project",
+     "args": {
+      "name": "dup",
+      "region": "eu-west"
+     },
+     "expect": {
+      "error": "already_exists"
+     }
+    }
+   ]
+  },
+  {
+   "name": "missing project is not_found",
+   "steps": [
+    {
+     "op": "get_project",
+     "args": {
+      "project_id": "prj_00000000"
+     },
+     "expect": {
+      "error": "not_found"
+     }
+    }
+   ]
+  },
+  {
+   "name": "update changes only the given fields",
+   "steps": [
+    {
+     "op": "create_project",
+     "args": {
+      "name": "svc",
+      "region": "us-east",
+      "description": "old"
+     }
+    },
+    {
+     "op": "update_project",
+     "args": {
+      "project_id": "@0.id",
+      "description": "new",
+      "tier": "pro"
+     },
+     "expect": {
+      "name": "svc",
+      "description": "new",
+      "tier": "pro"
+     }
+    }
+   ]
+  },
+  {
+   "name": "delete removes the project",
+   "steps": [
+    {
+     "op": "create_project",
+     "args": {
+      "name": "temp",
+      "region": "us-east"
+     }
+    },
+    {
+     "op": "delete_project",
+     "args": {
+      "project_id": "@0.id"
+     },
+     "expect": {
+      "deleted": true
+     }
+    },
+    {
+     "op": "get_project",
+     "args": {
+      "project_id": "@0.id"
+     },
+     "expect": {
+      "error": "not_found"
+     }
+    }
+   ]
+  },
+  {
+   "name": "list shows newest first",
+   "steps": [
+    {
+     "op": "create_project",
+     "args": {
+      "name": "first",
+      "region": "us-east"
+     }
+    },
+    {
+     "op": "create_project",
+     "args": {
+      "name": "second",
+      "region": "us-east"
+     }
+    },
+    {
+     "op": "list_projects",
+     "args": {},
+     "expect": {
+      "names_start": [
+       "second",
+       "first"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

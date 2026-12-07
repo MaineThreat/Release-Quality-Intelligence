@@ -1,0 +1,7 @@
+{
+  "name": "devplat-console-e2e",
+  "private": true,
+  "description": "Playwright E2E suite for the DevPlat Console: workflows, empty state, error copy parity, design tokens, axe accessibility",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.63.0", "axe-core": "4.10.2" }
+}

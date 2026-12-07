@@ -1,0 +1,6 @@
+{"title": "Add optional labels to projects (compatible)",
+ "edits": [
+  {"path": "info/version", "value": "1.1.0"},
+  {"path": "components/schemas/Project/properties/labels", "value": {"type": "object", "description": "Key/value labels"}},
+  {"path": "components/schemas/ProjectCreate/properties/labels", "value": {"type": "object", "description": "Key/value labels"}}
+ ]}

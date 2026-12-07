@@ -1,0 +1,22 @@
+# Product tickets with acceptance criteria. The test generator turns each criterion into a test; in "reviewed" mode
+# every criterion must be pinned by an exact assertion.
+- id: DP-101
+  title: New projects default to the free tier
+  criteria:
+    - given: a create request without tier
+      then: the project's tier is "free"
+- id: DP-104
+  title: Deleting a project frees its name
+  criteria:
+    - given: a project named "reuse-me" that is then deleted
+      then: creating "reuse-me" again succeeds with 201
+- id: DP-107
+  title: Updating the description does not touch other fields
+  criteria:
+    - given: a pro project in eu-west
+      then: after PATCH description the tier is still "pro" and the region "eu-west"
+- id: DP-110
+  title: Errors use the shared message catalog
+  criteria:
+    - given: a duplicate name
+      then: the response is 409 with code already_exists and the catalog message

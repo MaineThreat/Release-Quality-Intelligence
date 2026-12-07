@@ -1,0 +1,5 @@
+{"title": "Allow null to clear a description (fixes exploratory finding X-4)",
+ "edits": [
+  {"path": "info/version", "value": "1.1.0"},
+  {"path": "components/schemas/ProjectUpdate/properties/description/nullable", "value": true}
+ ]}

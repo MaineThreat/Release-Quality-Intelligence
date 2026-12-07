@@ -1,0 +1,34 @@
+# DevPlat release criteria, agreed with engineering and product before the release candidate is built.
+# `plat-qa release-check` evaluates every gate; any FAIL blocks the release (exit 5). The SHA-256 of this file is
+# recorded in the report so a gate can't be loosened after seeing the results.
+#
+# Speed vs reliability: blocking gates are the ones where a miss reaches users (contract, drift, breaking changes,
+# real-bug failures, accessibility). Flaky tests and copy nits are bounded, owned and dated rather than blocking.
+
+[contract]
+max_failures = 0                # every response matches the spec; every route is in the spec
+
+[consistency]
+max_drift = 0                   # API, client, CLI and MCP behave identically on every shared scenario
+max_parity_gaps = 0             # every field/operation exists on every surface or has a recorded gap
+
+[spec]
+require_breaking_declared = true   # breaking change => major version + changelog entry
+
+[ai_tests]
+min_mutation_score = 0.90       # the committed generated suite must kill >= 90% of planted server bugs
+max_weak_tests = 0              # no committed test without an assertion that pins a value
+
+[flakes]
+max_quarantined = 3             # bounded quarantine; each entry owned, ticketed, <= 30 days
+allow_expired = false
+
+[triage]
+min_accuracy = 0.85             # rule triage accuracy on the labelled failure set
+max_missed_real_bugs = 1        # real bugs mislabelled flaky/environment (the costly error)
+
+[exploratory]
+max_copy_issues = 0
+max_token_issues = 0
+max_docs_mismatches = 0
+max_upgrade_issues = 0

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevPlat Console</title>
+<link rel="stylesheet" href="/console/styles.css">
+</head>
+<body>
+<header class="bar"><span class="brand">DevPlat</span> <span class="sub">Console</span></header>
+<main>
+  <h1>Projects</h1>
+  <section aria-labelledby="new-h" class="card">
+    <h2 id="new-h">New project</h2>
+    <form id="create" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" autocomplete="off" aria-describedby="name-help">
+      <p id="name-help" class="help">3-40 characters: lowercase letters, digits and hyphens.</p>
+      <label for="region">Region</label>
+      <select id="region" name="region">
+        <option value="us-east">us-east</option><option value="eu-west">eu-west</option><option value="ap-south">ap-south</option>
+      </select>
+      <label for="tier">Tier</label>
+      <select id="tier" name="tier"><option value="">Default (free)</option><option value="free">free</option><option value="pro">pro</option></select>
+      <label for="description">Description <span class="help">(optional)</span></label>
+      <input id="description" name="description" maxlength="200">
+      <button type="submit" id="create-btn">Create project</button>
+    </form>
+    <div id="error" role="alert" class="error" hidden></div>
+    <p id="status" class="status" aria-live="polite"></p>
+  </section>
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">Your projects</h2>
+    <div id="empty" class="empty" hidden>
+      <p class="empty-title">No projects yet</p>
+      <p>Create your first project above, or run <code>plat projects create my-app --region us-east</code>.</p>
+    </div>
+    <div class="table-wrap" role="region" aria-labelledby="list-h" tabindex="0">
+    <table id="projects" hidden>
+      <thead><tr><th scope="col">Name</th><th scope="col">ID</th><th scope="col">Region</th><th scope="col">Tier</th><th scope="col">Description</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
+  </section>
+</main>
+<script src="/console/app.js"></script>
+</body>
+</html>

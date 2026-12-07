@@ -1,0 +1,64 @@
+# Where every API field and operation appears on each surface. The parity check (devplat.consistency.parity) reads
+# the real surfaces - argparse, MCP tool schemas, generated client, Terraform provider source, Console HTML - and
+# fails if any mapping below is missing. The spec-diff ripple map uses the same table to list who must change.
+
+[fields.name]
+client = "name"
+cli = "name"            # positional on create, --name on update
+mcp = "name"
+terraform = "name"
+console = "name"
+
+[fields.region]
+client = "region"
+cli = "region"
+mcp = "region"
+terraform = "region"    # RequiresReplace: changing it destroys and recreates the project
+console = "region"
+immutable = true
+
+[fields.tier]
+client = "tier"
+cli = "tier"
+mcp = "tier"
+terraform = "tier"      # Optional + Computed so the server default (free) does not cause a perpetual diff
+console = "tier"
+
+[fields.description]
+client = "description"
+cli = "description"
+mcp = "description"
+terraform = "description"
+console = "description"
+
+[operations.listProjects]
+cli = "list"
+mcp = "list_projects"
+terraform = "read"
+console = "list"
+
+[operations.createProject]
+cli = "create"
+mcp = "create_project"
+terraform = "create"
+console = "create"
+
+[operations.getProject]
+cli = "get"
+mcp = "get_project"
+terraform = "read"
+console = ""
+gap = "Console shows projects in the list; no detail page in v1 (tracked as DP-118)"
+
+[operations.updateProject]
+cli = "update"
+mcp = "update_project"
+terraform = "update"
+console = ""
+gap = "Console v1 has no edit view (tracked as DP-112); use the CLI, MCP or Terraform"
+
+[operations.deleteProject]
+cli = "delete"
+mcp = "delete_project"
+terraform = "delete"
+console = "delete"

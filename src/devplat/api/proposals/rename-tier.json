@@ -1,0 +1,12 @@
+{"title": "Rename tier to plan (breaking, declared as 2.0.0)",
+ "changelog": "2.0.0 BREAKING: Project.tier, ProjectCreate.tier and ProjectUpdate.tier renamed to plan.",
+ "edits": [
+  {"path": "info/version", "value": "2.0.0"},
+  {"path": "components/schemas/Project/properties/plan", "value": {"type": "string", "enum": ["free", "pro"], "default": "free"}},
+  {"path": "components/schemas/Project/properties/tier", "remove": true},
+  {"path": "components/schemas/Project/required", "value": ["id", "name", "region", "plan", "description", "created_at"]},
+  {"path": "components/schemas/ProjectCreate/properties/plan", "value": {"type": "string", "enum": ["free", "pro"], "default": "free"}},
+  {"path": "components/schemas/ProjectCreate/properties/tier", "remove": true},
+  {"path": "components/schemas/ProjectUpdate/properties/plan", "value": {"type": "string", "enum": ["free", "pro"], "default": "free"}},
+  {"path": "components/schemas/ProjectUpdate/properties/tier", "remove": true}
+ ]}

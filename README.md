@@ -10,6 +10,12 @@ When an AI coding agent "fails" a task, there are two very different possibiliti
 Scoring both as "fail" misjudges the agent and hides defects in the benchmark. This platform separates them with
 executed evidence, audits *how* each agent worked, and measures its own accuracy against planted ground truth.
 
+> **Release 0.5** adds [DevPlat](#release-05--devplat-one-product-five-surfaces): end-to-end test strategy for a
+> developer platform shipped as a spec-first API, generated client, CLI, MCP server, Console and a Go Terraform provider.
+> It covers contract tests, Terraform acceptance tests with real plan/apply/destroy, Playwright E2E, a cross-surface
+> drift harness, breaking-change management, AI-generated tests scored by mutation, flake triage and quarantine,
+> exploratory charters, and release gates.
+>
 > **Release 0.4** adds [NPI launch readiness](#release-04--npi-launch-readiness-for-an-electronics-product):
 > schematic and design-for-test review, structural test strategy and plan evaluation, root-cause analysis of build test
 > data with verified corrective actions, and a pre-registered production-release gate with an executive report.
@@ -132,6 +138,41 @@ voiceqa compare                    # asr-v1 vs asr-v2; exit 3 when a regression 
 voiceqa power                      # false-alarm and detection rate by runs per utterance
 ```
 
+## Release 0.5 – DevPlat: one product, five surfaces
+
+A small developer platform built so the test strategy runs against real code. Projects are exposed through a
+**spec-first REST API** (OpenAPI is the source of truth), a **generated Python client**, the **`plat` CLI**, an **MCP
+server** for agents, a **web Console**, and a **Terraform provider in Go**. A feature that ships to every surface
+at once has to behave like one product, and the harnesses below check that.
+
+| Capability | What it does | Result |
+|---|---|---|
+| **Contract tests** | Every response validated against the spec; boundaries derived from the schema; auth on every operation; client signatures checked against the spec; regeneration must produce no diff | 34 contract tests |
+| **Terraform acceptance** | `terraform-plugin-testing` with real `terraform` 1.17: create with defaults, update in place, clear optional fields, replace on immutable `region`, import, recreate after out-of-band delete, API errors surfaced unchanged, destroy verified via the API. Plus a v0→v1 state upgrader and Go contract tests against the spec | 3 acceptance + 7 unit/contract tests; a planted server bug makes the lifecycle test fail |
+| **Playwright E2E** | Console: empty state, defaults, keyboard-only create, error copy identical to the API, delete, XSS, axe, design tokens, phone width; fully parallel, retries 0, rerun with `--repeat-each=3` | 10 tests, 30/30 on repeat |
+| **Cross-surface consistency** | 10 shared scenarios through API, client, CLI and MCP (68 results compared). Console and Terraform read the same defaults. Static parity check of every field and operation on every surface | 0 drift; **6 of 6 planted drifts caught** |
+| **Breaking-change management** | Spec diff against the released 1.0.0; classifies each change for existing clients; requires a major bump + changelog; ripple map to CLI, MCP, Terraform (schema version + state upgrader) and Console | Compatible and declared changes pass; an undeclared break is blocked |
+| **AI-first testing** | Tests generated from the spec and ticket criteria; AST reviewer flags assertions that can't fail; mutation testing against 10 planted server bugs | Unreviewed draft: green but kills **1/10**; reviewed suite: **10/10**, 0 weak tests |
+| **Flakes and triage** | Runs a suite N times in alternating order; real_bug / test_bug / environment / flaky; owned, dated quarantine; a red build means a real bug | 5 of 5 planted failure types classified; triage baseline 89% on 36 labelled failures |
+| **Exploratory testing** | Charters with real findings, each fixed and guarded or recorded as a gap; copy lint, design-token migration check, executable CLI docs, upgrade path | 7 findings fixed (including a 92 px phone overflow) |
+| **Release readiness** | 13 pre-registered gates (SHA-256 recorded); Terraform and Console jobs required | READY |
+
+No model API is used. The test generator is a deterministic stand-in for an agent, so that the reviewer, mutation
+score and triage evaluation (the parts that decide whether AI-written tests are trustworthy) are reproducible and gated.
+
+```bash
+plat-qa consistency               # cross-surface drift (exit 1 on drift)
+plat-qa specdiff --proposal shorten-names   # breaking-change gate + ripple map
+plat-qa testgen                   # draft vs reviewed: weak assertions and mutation score
+plat-qa flake --runs 6            # flake runner + triage + quarantine
+plat-qa release-check             # 13 gates; exit 5 = not ready
+cd terraform-provider-devplat && TF_ACC=1 go test ./...      # real plan/apply/destroy
+cd tests_platform/ui && npm ci && npx playwright test
+```
+
+See [docs/platform/test-strategy.md](docs/platform/test-strategy.md) and
+[docs/platform/exploratory-charters.md](docs/platform/exploratory-charters.md).
+
 ## Release 0.4 – NPI launch readiness for an electronics product
 
 The platform's question, *is it ready to release, and what is the evidence?*, applied to a circuit board moving
@@ -169,7 +210,7 @@ rqi bench                         # local executor; writes results/REPORT.md and
 docker build -t rqi-bench-env:latest benchmark/env
 rqi bench --executor docker       # the same run, in hardened containers
 rqi analyze /path/to/any/repo     # first-look analysis of an unfamiliar codebase
-pytest -q                         # all tests (216): benchmark platform, HelpDesk, VoiceQA and NPI readiness
+pytest -q                         # all Python tests (294): benchmark platform, HelpDesk, VoiceQA, NPI readiness and DevPlat
 ```
 
 ## How it is verified
@@ -187,6 +228,10 @@ pytest -q                         # all tests (216): benchmark platform, HelpDes
     blocked.
   - NPI readiness: every PVT failure code must be traced to its planted cause, PVT on rev A must be held, and PVT-2
     on rev B must be released.
+  - DevPlat: the generated client must match the spec, there must be no cross-surface drift, every planted drift
+    must be caught, an undeclared breaking change must be blocked, the generated suite must keep its mutation
+    score, the flake runner must turn the build red only for the planted real bug, and the release gate must pass.
+    Separate jobs run the Terraform acceptance tests and the Console Playwright suite.
 - **The benchmark is its own oracle.** Every flaw is planted deliberately and labelled, so a change that breaks
   triage fails CI.
 - **Determinism.** Each attempt fixes `PYTHONHASHSEED` to its attempt number, so the planted flaky test is exposed

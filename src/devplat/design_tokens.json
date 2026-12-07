@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "removed_v1_tokens": {
+    "--brand-primary": "--ds-color-action",
+    "--brand-primary-text": "--ds-color-action-text",
+    "--text-muted": "--ds-color-text-subtle",
+    "--error-red": "--ds-color-danger",
+    "--page-bg": "--ds-color-bg",
+    "--gap-sm": "--ds-space-2"
+  }
+}

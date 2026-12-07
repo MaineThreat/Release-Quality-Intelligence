@@ -1,0 +1,10 @@
+# Quarantined tests still run and are reported, but cannot turn the build red. Every entry needs an owner, a ticket
+# and an expiry no more than 30 days out; `plat-qa flake` fails the build on an expired or incomplete entry, so
+# quarantine cannot become a place where tests go to be forgotten.
+
+[[test]]
+id = "tests_flaky_demo/test_demo.py::test_poll_until_ready"
+owner = "platform-qa"
+ticket = "DP-131"
+reason = "fixed client timeout races a background job; replace with an event wait"
+expires = 2027-01-05

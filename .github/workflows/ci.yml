@@ -21,12 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip }
       - run: pip install -e ".[dev]" bandit==1.9.4 pip-audit==2.10.1
-      - run: ruff check src tests tests_helpdesk tests_voice tests_npi
+      - run: ruff check src tests tests_helpdesk tests_voice tests_npi tests_platform tests_flaky_demo
       - name: Bandit (fails on any unexplained medium+ finding)
         run: bandit -r src -ll -ii
       - run: pip-audit . --progress-spinner off
       - run: rqi validate
-      - run: pytest -q --cov=rqi --cov=helpdesk --cov=voiceqa --cov=npiqa --cov-report=term --cov-report=xml --junitxml=junit.xml
+      - run: pytest -q --cov=rqi --cov=helpdesk --cov=voiceqa --cov=npiqa --cov=devplat --cov-report=term --cov-report=xml --junitxml=junit.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: test-results, path: "junit.xml\ncoverage.xml" }
@@ -119,3 +119,109 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: npi-readiness-report, path: results/ }
+
+  platform-surfaces:
+    name: DevPlat - contract, cross-surface consistency, breaking changes, AI-generated tests, flakes, exploratory checks
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ".[dev]"
+      - name: Generated client matches the spec
+        run: python -m devplat.codegen --check
+      - name: Platform tests in parallel (pytest-xdist)
+        run: pytest tests_platform -q -n 4 --junitxml=results/platform/pytest-junit.xml
+      - name: Cross-surface consistency (API, generated client, CLI, MCP) - must show no drift
+        run: plat-qa consistency
+      - name: Every planted drift must be caught (exit 1 = caught; anything else fails)
+        run: |
+          for seed in cli-default-tier mcp-drop-description api-name-length; do
+            set +e; plat-qa --out results/platform/seeds consistency --seed "$seed" > /dev/null; code=$?; set -e
+            echo "$seed -> exit $code"; test "$code" -eq 1
+          done
+          for seed in cli-table-header ds-legacy-token; do
+            set +e; plat-qa --out results/platform/seeds explore --seed "$seed" > /dev/null; code=$?; set -e
+            echo "$seed -> exit $code"; test "$code" -eq 1
+          done
+      - name: Breaking-change gate - compatible and declared changes pass, an undeclared break is blocked
+        run: |
+          plat-qa specdiff
+          plat-qa specdiff --proposal add-labels
+          plat-qa specdiff --proposal clear-description
+          plat-qa specdiff --proposal rename-tier
+          set +e; plat-qa specdiff --proposal shorten-names; code=$?; set -e
+          test "$code" -eq 1
+      - name: AI-first tests - draft vs reviewed, assertion review, mutation score
+        run: plat-qa testgen
+      - name: Failure triage accuracy on the labelled set
+        run: plat-qa triage
+      - name: Flake runner on the planted-failure suite (exit 1 = RED because of the planted real bug)
+        run: |
+          set +e; plat-qa flake --runs 6; code=$?; set -e
+          test "$code" -eq 1
+      - name: Exploratory-derived checks (copy, design tokens, docs vs product, upgrade path)
+        run: plat-qa explore
+      - name: Release gate
+        run: plat-qa release-check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: platform-report, path: results/platform/ }
+
+  terraform-acceptance:
+    name: DevPlat - Terraform provider acceptance tests (real plan/apply/destroy)
+    needs: quality
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform-provider-devplat
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: terraform-provider-devplat/go.mod, cache-dependency-path: terraform-provider-devplat/go.sum }
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: "1.17.3", terraform_wrapper: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -e ..
+      - run: go vet ./...
+      - name: Unit + contract tests (state upgrader, struct/spec parity, defaults)
+        run: go test ./... -count=1
+      - name: Acceptance tests against a live DevPlat server
+        env: { TF_ACC: "1", CHECKPOINT_DISABLE: "1" }
+        run: go test ./... -count=1 -v -run 'TestAcc' -timeout 15m
+      - name: Acceptance tests must catch a planted server bug (PATCH drops description)
+        env: { TF_ACC: "1", CHECKPOINT_DISABLE: "1", PLAT_MUTANT: "patch-ignores-description" }
+        run: |
+          set +e; go test ./... -count=1 -run 'TestAccProject_lifecycle' > mutant.txt 2>&1; code=$?; set -e
+          grep -q "inconsistent result after apply" mutant.txt; test "$code" -ne 0
+
+  console-e2e:
+    name: DevPlat - Console Playwright E2E (parallel), flake check, seeded defects
+    needs: quality
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests_platform/ui
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -e ../..
+      - run: npm ci && npx playwright install --with-deps chromium
+      - name: E2E suite (retries 0 - red means a real bug)
+        run: npx playwright test
+      - name: Flake check - every test three times in parallel
+        run: npx playwright test --repeat-each=3
+      - name: Planted Console defects must fail the suite
+        run: |
+          for seed in console-error-copy ds-legacy-token; do
+            set +e; PLAT_SEED="$seed" npx playwright test > "seed-$seed.txt" 2>&1; code=$?; set -e
+            echo "$seed -> exit $code"; test "$code" -ne 0
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: console-e2e-report, path: results/platform/ }
